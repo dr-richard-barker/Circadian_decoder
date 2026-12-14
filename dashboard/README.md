@@ -22,7 +22,7 @@ just static HTML, JavaScript, and data files.
 4. **Clock Genes** — Heatmap of 11 core clock genes across samples
 5. **t-SNE Trajectory** — Non-linear embedding of circadian fingerprints,
    colorable by condition, study, or predicted CT
-6. **Explainable AI (XAI)** — 24-hour circadian oscillation curves for ChronoGauge SFS reporter genes paired with Ground Control vs. Spaceflight expression box plots across key dysregulated studies
+6. **Gene Search & Explainable AI (XAI)** — Search any of 26,052 *Arabidopsis* genes (with curated ChronoGauge AI reporter, core clock loop, and clock output demo presets) to inspect 24-hour circadian oscillation curves paired with Ground Control vs. Spaceflight expression box plots across key dysregulated studies
 
 ## Deploy to GitHub Pages
 

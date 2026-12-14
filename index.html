@@ -26,6 +26,7 @@
     
     <!-- Embedded Data -->
     <script src="dashboard/data.js"></script>
+    <script src="dashboard/gene_index.js"></script>
     
     <style>
         /* Design System / Color Tokens */
@@ -172,6 +173,49 @@
             background: var(--text-bright);
             box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
         }
+
+        /* Genome-Wide Gene Search & Demo Pills */
+        .gene-search-wrap { position: relative; min-width: 320px; flex: 1; max-width: 560px; }
+        .gene-search-input {
+            width: 100%; padding: 9px 14px; border: 1px solid var(--border-color); border-radius: 8px;
+            font-size: 0.9rem; background: var(--bg-card); color: var(--text-bright);
+            font-family: var(--font-body); outline: none;
+        }
+        .gene-search-input:focus { border-color: var(--accent-blue); }
+        .gene-search-dropdown {
+            position: absolute; top: 100%; left: 0; right: 0; z-index: 999;
+            background: var(--bg-card); border: 1px solid var(--border-color); border-top: none;
+            border-radius: 0 0 8px 8px; max-height: 320px; overflow-y: auto;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.45); display: none;
+        }
+        .gene-search-item {
+            padding: 9px 14px; cursor: pointer; border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem; color: var(--text-bright);
+        }
+        .gene-search-item:hover, .gene-search-item.active { background: rgba(59, 130, 246, 0.18); }
+        .gene-badge {
+            display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 0.72rem;
+            font-weight: 600; margin-left: 6px; background: rgba(59, 130, 246, 0.16); color: var(--accent-blue);
+        }
+        .gene-badge.clock { background: rgba(16, 185, 129, 0.16); color: var(--accent-ground); }
+        .gene-badge.rhy { background: rgba(245, 158, 11, 0.16); color: var(--accent-meta); }
+        .demo-bar {
+            margin-bottom: 18px; padding: 14px; background: var(--bg-main);
+            border: 1px solid var(--border-color); border-radius: 10px;
+        }
+        .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+        .demo-row:last-child { margin-bottom: 0; }
+        .demo-cat {
+            font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.5px; min-width: 145px;
+        }
+        .demo-pill {
+            padding: 4px 11px; border: 1px solid var(--border-color); border-radius: 16px;
+            background: var(--bg-card); font-size: 0.78rem; font-weight: 600;
+            color: var(--text-bright); cursor: pointer; transition: all 0.15s;
+        }
+        .demo-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .demo-pill.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
 
         /* Main Container */
         main {
@@ -1043,7 +1087,12 @@
             <div class="kpi-chip" style="cursor: pointer;" onclick="switchTab('qc')">
                 <span class="kpi-label">Quality Control</span>
                 <span class="kpi-val" style="color: #10b981;">100% PASS</span>
-                <span class="kpi-badge-pass">✓ 21/21 ABAI Checks</span>
+                <span class="kpi-badge-pass">✓ 26/26 ABAI Checks</span>
+            </div>
+            <div class="kpi-chip" style="cursor: pointer; border-color: var(--accent-blue);" onclick="jumpToGeneSearch()">
+                <span class="kpi-label">Gene Explorer</span>
+                <span class="kpi-val" style="color: var(--accent-blue);">26,052</span>
+                <span class="kpi-sub">🔎 Search Any Gene &amp; Demos →</span>
             </div>
         </div>
 
@@ -1333,16 +1382,19 @@
                     <div id="plot-tsne" style="width: 100%; height: 550px;"></div>
                 </div>
 
-                <!-- Panel 6: Explainable AI (XAI) Reporter Oscillations & Box Plots -->
+                <!-- Panel 6: Genome-Wide Gene Search & Explainable AI (XAI) -->
                 <div id="db-panel-xai" class="card db-panel">
-                    <h2 class="section-title">Explainable AI (XAI): Reporter Gene Oscillations &amp; Spaceflight Box Plots</h2>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
-                        Inspect the 24-hour circadian oscillation curve of ChronoGauge's actual SFS reporter genes alongside Ground Control vs. Spaceflight sample box plots across the five key dysregulated cohorts.
+                    <h2 class="section-title">Genome-Wide Circadian Gene Search &amp; Explainable AI (XAI)</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+                        Search any of the <strong>26,052 <em>Arabidopsis thaliana</em> genes</strong> by symbol, alias, AGI ID, or functional keyword—or click a curated <strong>Demo Gene</strong> preset below—to inspect its 24-hour circadian oscillation curve alongside Ground Control vs. Spaceflight sample box plots.
                     </p>
-                    <div class="controls-card" style="margin-bottom: 20px; background: var(--bg-main);">
-                        <div class="control-group">
-                            <label>Reporter Gene:</label>
-                            <select id="xai-gene" onchange="updateXaiPlot()"></select>
+                    <div class="controls-card" style="margin-bottom: 16px; background: var(--bg-main);">
+                        <div class="control-group" style="flex: 1; min-width: 320px;">
+                            <label>Search Any Gene (26,052 Loci):</label>
+                            <div class="gene-search-wrap">
+                                <input type="text" id="xai-search-input" class="gene-search-input" placeholder="Search symbol, alias, AGI ID, or keyword (e.g. CCA1, CAB2, STO, AT2G46830)..." autocomplete="off">
+                                <div id="xai-search-results" class="gene-search-dropdown"></div>
+                            </div>
                         </div>
                         <div class="control-group">
                             <label>Flight Cohort:</label>
@@ -1352,6 +1404,7 @@
                                 <option value="OSD-281">OSD-281 (Root, Veggie)</option>
                                 <option value="OSD-38">OSD-38 (Seedling, Dark)</option>
                                 <option value="OSD-522">OSD-522 (Shoot, LD 4:2)</option>
+                                <option value="ALL">All 5 Key Spaceflight Cohorts</option>
                             </select>
                         </div>
                         <div class="control-group">
@@ -1363,7 +1416,8 @@
                             </select>
                         </div>
                     </div>
-                    <div id="plot-xai" style="width: 100%; height: 500px;"></div>
+                    <div id="xai-demo-pills" class="demo-bar"></div>
+                    <div id="plot-xai" style="width: 100%; height: 510px;"></div>
                     <div class="stats-bar" id="xai-stats"></div>
                 </div>
 
@@ -2167,17 +2221,7 @@
             opt.value = l; opt.textContent = l;
             lightSel.appendChild(opt);
         });
-        const xaiGeneSel = document.getElementById('xai-gene');
-        if (xaiGeneSel && DASHBOARD_DATA.xai && DASHBOARD_DATA.xai.reporters) {
-            DASHBOARD_DATA.xai.reporters.forEach(r => {
-                const opt = document.createElement('option');
-                opt.value = r.gene;
-                const labelSym = r.symbol !== r.gene ? `${r.symbol} (${r.gene})` : r.gene;
-                opt.textContent = `${labelSym} — ${r.n_models}/100 models, peak ${r.acrophase_h}h`;
-                xaiGeneSel.appendChild(opt);
-            });
-            xaiGeneSel.value = 'AT1G06040';
-        }
+        initXaiGeneExplorer();
     })();
 
     // Shared Plotly Dark Theme Styles
@@ -2541,98 +2585,358 @@
     }
 
     // ============================================================
-    // Plot View 6: Explainable AI (XAI) Reporter Oscillation + Box Plot
+    // Plot View 6: Genome-Wide Gene Search & XAI Oscillation + Box Plot
     // ============================================================
+    let currentXaiGene = 'AT1G06040';
+    let xaiSearchActiveIdx = -1;
+    let xaiSearchMatches = [];
+
+    function jumpToGeneSearch() {
+        switchTab('dashboard');
+        setTimeout(() => {
+            const el = document.getElementById('db-panel-xai');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const inp = document.getElementById('xai-search-input');
+            if (inp) inp.focus();
+        }, 120);
+    }
+
+    function getChunkId(agi) {
+        return agi.length >= 6 ? agi.slice(0, 5) + (agi[5] < '5' ? 'a' : 'b') : 'other';
+    }
+
+    function decodeInt16B64(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const view = new Int16Array(bytes.buffer);
+        const out = new Array(view.length);
+        for (let i = 0; i < view.length; i++) out[i] = view[i] === -32768 ? NaN : view[i] / 100.0;
+        return out;
+    }
+
+    function loadGeneRecord(agi) {
+        const cid = getChunkId(agi);
+        if (window.__GENE_CHUNKS && window.__GENE_CHUNKS[cid] && window.__GENE_CHUNKS[cid][agi]) {
+            return Promise.resolve(window.__GENE_CHUNKS[cid][agi]);
+        }
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'dashboard/gene_chunks/' + cid + '.js';
+            script.onload = () => {
+                if (window.__GENE_CHUNKS && window.__GENE_CHUNKS[cid] && window.__GENE_CHUNKS[cid][agi]) {
+                    resolve(window.__GENE_CHUNKS[cid][agi]);
+                } else {
+                    reject(new Error('Gene not found in shard: ' + agi));
+                }
+            };
+            script.onerror = () => reject(new Error('Failed to load gene shard: ' + cid));
+            document.head.appendChild(script);
+        });
+    }
+
+    function selectXaiGene(agi) {
+        currentXaiGene = agi;
+        document.querySelectorAll('.demo-pill').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.gene === agi);
+        });
+        const idxEntry = (window.GENE_SEARCH_INDEX || []).find(e => e[0] === agi);
+        if (idxEntry) {
+            const sym = idxEntry[1] || idxEntry[0];
+            const inp = document.getElementById('xai-search-input');
+            if (inp) inp.value = sym !== idxEntry[0] ? `${sym} (${idxEntry[0]})` : idxEntry[0];
+        }
+        const dd = document.getElementById('xai-search-results');
+        if (dd) dd.style.display = 'none';
+        updateXaiPlot();
+    }
+
+    function searchGenes(query) {
+        const q = query.trim().toUpperCase();
+        const index = window.GENE_SEARCH_INDEX || [];
+        if (!q) return [];
+        const scored = [];
+        for (let i = 0; i < index.length; i++) {
+            const e = index[i];
+            const agi = e[0];
+            const sym = (e[1] || '').toUpperCase();
+            const aliases = (e[2] || '').toUpperCase();
+            const desc = (e[3] || '').toUpperCase();
+            let score = 0;
+            if (agi === q) score = 1000;
+            else if (sym === q) score = 950;
+            else if (aliases && aliases.split(',').includes(q)) score = 900;
+            else if (sym.startsWith(q)) score = 800;
+            else if (agi.startsWith(q)) score = 750;
+            else if (aliases && aliases.includes(q)) score = 650;
+            else if (sym.includes(q)) score = 600;
+            else if (desc.includes(q)) score = 400;
+            if (score > 0) {
+                const nMod = e[4] || 0;
+                const qv = e[6] !== null ? e[6] : 1.0;
+                scored.push({ e, rank: score + Math.min(nMod, 30) * 0.5 + (qv < 0.05 ? 20 : 0) });
+            }
+        }
+        scored.sort((a, b) => b.rank - a.rank);
+        return scored.slice(0, 12).map(s => s.e);
+    }
+
+    function renderSearchDropdown(matches) {
+        const box = document.getElementById('xai-search-results');
+        if (!box) return;
+        xaiSearchMatches = matches;
+        xaiSearchActiveIdx = -1;
+        if (!matches.length) {
+            box.style.display = 'none';
+            return;
+        }
+        box.innerHTML = matches.map((e, idx) => {
+            const [agi, sym, aliases, desc, nMod, phaseH, qv, dcat] = e;
+            const title = sym ? `<strong>${sym}</strong> (${agi})` : `<strong>${agi}</strong>`;
+            const badgeAI = nMod > 0 ? `<span class="gene-badge">AI ${nMod}/100</span>` : '';
+            const badgeClk = dcat === 'core_clock' ? `<span class="gene-badge clock">Core Clock</span>` : '';
+            const badgeRhy = qv !== null && qv < 0.05 ? `<span class="gene-badge rhy">Peak ${phaseH}h</span>` : `<span class="gene-badge">Non-rhythmic</span>`;
+            const aliasTxt = aliases ? ` [${aliases.split(',').slice(0, 2).join(', ')}]` : '';
+            return `<div class="gene-search-item" data-idx="${idx}" onmousedown="selectXaiGene('${agi}')">${title}${aliasTxt}${badgeAI}${badgeClk}${badgeRhy}<br><span style="color:var(--text-muted);font-size:0.76rem;">${desc || 'Arabidopsis thaliana locus'}</span></div>`;
+        }).join('');
+        box.style.display = 'block';
+    }
+
+    function initXaiGeneExplorer() {
+        const meta = window.GENE_DB_META;
+        const bar = document.getElementById('xai-demo-pills');
+        if (meta && meta.demos && bar) {
+            const cats = [
+                ['ai_reporter', 'AI Reporters (SFS)'],
+                ['core_clock', 'Core Clock Loop'],
+                ['clock_output', 'Clock Outputs'],
+            ];
+            bar.innerHTML = cats.map(([catKey, catTitle]) => {
+                const pills = meta.demos.filter(d => d.category === catKey).map(d =>
+                    `<button type="button" class="demo-pill ${d.gene === currentXaiGene ? 'active' : ''}" data-gene="${d.gene}" onclick="selectXaiGene('${d.gene}')">${d.label}</button>`
+                ).join('');
+                return `<div class="demo-row"><span class="demo-cat">${catTitle}:</span>${pills}</div>`;
+            }).join('');
+        }
+
+        const inp = document.getElementById('xai-search-input');
+        if (inp) {
+            inp.addEventListener('input', () => renderSearchDropdown(searchGenes(inp.value)));
+            inp.addEventListener('focus', () => {
+                if (inp.value && !inp.value.includes('(AT')) renderSearchDropdown(searchGenes(inp.value));
+            });
+            inp.addEventListener('keydown', (ev) => {
+                const items = document.querySelectorAll('#xai-search-results .gene-search-item');
+                if (ev.key === 'ArrowDown' && items.length) {
+                    ev.preventDefault();
+                    xaiSearchActiveIdx = (xaiSearchActiveIdx + 1) % items.length;
+                    items.forEach((el, i) => el.classList.toggle('active', i === xaiSearchActiveIdx));
+                } else if (ev.key === 'ArrowUp' && items.length) {
+                    ev.preventDefault();
+                    xaiSearchActiveIdx = (xaiSearchActiveIdx - 1 + items.length) % items.length;
+                    items.forEach((el, i) => el.classList.toggle('active', i === xaiSearchActiveIdx));
+                } else if (ev.key === 'Enter' && xaiSearchMatches.length) {
+                    ev.preventDefault();
+                    const pick = xaiSearchMatches[Math.max(0, xaiSearchActiveIdx)];
+                    if (pick) selectXaiGene(pick[0]);
+                } else if (ev.key === 'Escape') {
+                    document.getElementById('xai-search-results').style.display = 'none';
+                }
+            });
+            document.addEventListener('click', (ev) => {
+                if (!ev.target.closest('.gene-search-wrap')) {
+                    const dd = document.getElementById('xai-search-results');
+                    if (dd) dd.style.display = 'none';
+                }
+            });
+        }
+        const idxEntry = (window.GENE_SEARCH_INDEX || []).find(e => e[0] === currentXaiGene);
+        if (idxEntry && inp) {
+            const sym = idxEntry[1] || idxEntry[0];
+            inp.value = sym !== idxEntry[0] ? `${sym} (${idxEntry[0]})` : idxEntry[0];
+        }
+    }
+
     function updateXaiPlot() {
-        const xai = DASHBOARD_DATA.xai;
-        if (!xai || !xai.reporters || xai.reporters.length === 0) return;
-        const geneId = document.getElementById('xai-gene').value || xai.reporters[0].gene;
+        const metaDB = window.GENE_DB_META;
+        if (!metaDB) return;
+        const geneId = currentXaiGene || 'AT1G06040';
         const studyId = document.getElementById('xai-study').value || 'OSD-321';
         const scaleKey = document.getElementById('xai-scale').value || 'z_anchored';
+        const idxEntry = (window.GENE_SEARCH_INDEX || []).find(e => e[0] === geneId) || [geneId, '', '', '', 0, 0, null, ''];
+        const [agi, symField, aliases, desc, nModels, phaseH, meta2dQ] = idxEntry;
 
-        const meta = xai.reporters.find(r => r.gene === geneId) || xai.reporters[0];
-        const curve = xai.curves[geneId];
-        const samp = xai.samples.filter(d => d.gene === geneId && d.osd_id === studyId);
-        const gc = samp.filter(d => d.condition === 'ground_control');
-        const flt = samp.filter(d => d.condition === 'flight');
+        document.getElementById('xai-stats').innerHTML = `Loading circadian oscillation &amp; spaceflight data for <strong>${agi}</strong>...`;
 
-        const traces = [
-            {
-                x: curve.ct.concat([...curve.ct].reverse()),
-                y: curve.z_upper.concat([...curve.z_lower].reverse()),
-                fill: 'toself', fillcolor: 'rgba(59, 130, 246, 0.16)',
-                line: { color: 'transparent' }, type: 'scatter',
-                name: '±1 SD training envelope', hoverinfo: 'skip',
-                xaxis: 'x', yaxis: 'y',
-            },
-            {
-                x: curve.ct, y: curve.z_cos, mode: 'lines', type: 'scatter',
-                name: '24h Reference Cosinor', line: { color: '#f59e0b', width: 2.5 },
-                xaxis: 'x', yaxis: 'y',
-            },
-            {
-                x: curve.pts_ct, y: curve.pts_z, mode: 'markers', type: 'scatter',
-                name: 'Training CT samples', marker: { color: '#9ca3af', size: 6, opacity: 0.45 },
-                xaxis: 'x', yaxis: 'y',
-            },
-            {
-                x: gc.map(d => d.predicted_CT),
-                y: gc.map(d => d[scaleKey]),
-                mode: 'markers', type: 'scatter',
-                name: `${studyId} Ground (osc)`,
-                marker: { color: '#10b981', size: 8, opacity: 0.85, line: { width: 0.7, color: '#07090e' } },
-                text: gc.map(d => `${d.sample_name}<br>GC | CT=${d.predicted_CT.toFixed(2)}h<br>val=${d[scaleKey].toFixed(2)}`),
-                hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
-                visible: scaleKey === 'z_anchored' ? true : 'legendonly',
-            },
-            {
-                x: flt.map(d => d.predicted_CT),
-                y: flt.map(d => d[scaleKey]),
-                mode: 'markers', type: 'scatter',
-                name: `${studyId} Flight (osc)`,
-                marker: { color: '#ec4899', size: 8, opacity: 0.85, line: { width: 0.7, color: '#07090e' } },
-                text: flt.map(d => `${d.sample_name}<br>FLT | CT=${d.predicted_CT.toFixed(2)}h<br>val=${d[scaleKey].toFixed(2)}`),
-                hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
-                visible: scaleKey === 'z_anchored' ? true : 'legendonly',
-            },
-            {
-                y: gc.map(d => d[scaleKey]), name: 'Ground Control', type: 'box',
+        loadGeneRecord(geneId).then(rec => {
+            const [b0, bc, bs, residSd, trainLStd, trainRawMean, trainRawStd] = rec.c;
+            const zTrain = decodeInt16B64(rec.z);
+            const log2CpmAll = decodeInt16B64(rec.l);
+
+            const ctGrid = [];
+            const zCos = [];
+            const zUpper = [];
+            const zLower = [];
+            for (let t = 0; t <= 24.001; t += 0.25) {
+                const th = 2.0 * Math.PI * t / 24.0;
+                const v = b0 + bc * Math.cos(th) + bs * Math.sin(th);
+                ctGrid.push(t);
+                zCos.push(v);
+                zUpper.push(v + residSd);
+                zLower.push(v - residSd);
+            }
+
+            const studyOrder = metaDB.study_order;
+            const perSampleVal = new Array(metaDB.samples.length).fill(NaN);
+            const gcAnchorByStudy = {};
+
+            studyOrder.forEach(sid => {
+                const gcVals = [];
+                const gcCts = [];
+                metaDB.samples.forEach((s, i) => {
+                    if (s.osd_id === sid && s.condition === 'ground_control' && !Number.isNaN(log2CpmAll[i])) {
+                        gcVals.push(log2CpmAll[i]);
+                        gcCts.push(s.predicted_CT);
+                    }
+                });
+                if (gcVals.length > 0) {
+                    const sortedGc = [...gcVals].sort((a, b) => a - b);
+                    const medGc = sortedGc[Math.floor(sortedGc.length / 2)];
+                    let sumC = 0, sumS = 0;
+                    gcCts.forEach(ct => { sumC += Math.cos(2 * Math.PI * ct / 24); sumS += Math.sin(2 * Math.PI * ct / 24); });
+                    const gcMeanCt = ((Math.atan2(sumS, sumC) * 12 / Math.PI) % 24 + 24) % 24;
+                    const thGc = 2 * Math.PI * gcMeanCt / 24;
+                    const zAnchorGc = b0 + bc * Math.cos(thGc) + bs * Math.sin(thGc);
+                    gcAnchorByStudy[sid] = { medGc, zAnchorGc };
+                }
+            });
+
+            metaDB.samples.forEach((s, i) => {
+                const lval = log2CpmAll[i];
+                if (Number.isNaN(lval)) return;
+                if (scaleKey === 'log2_cpm') {
+                    perSampleVal[i] = lval;
+                } else if (scaleKey === 'cg_zscore') {
+                    const rawVal = (Math.pow(2.0, lval) - 1.0) * s.raw_scale;
+                    perSampleVal[i] = (rawVal - trainRawMean) / (trainRawStd || 1.0);
+                } else {
+                    const anc = gcAnchorByStudy[s.osd_id];
+                    perSampleVal[i] = anc ? anc.zAnchorGc + (lval - anc.medGc) / (trainLStd || 1.0) : NaN;
+                }
+            });
+
+            const traces = [
+                {
+                    x: ctGrid.concat([...ctGrid].reverse()),
+                    y: zUpper.concat([...zLower].reverse()),
+                    fill: 'toself', fillcolor: 'rgba(59, 130, 246, 0.16)',
+                    line: { color: 'transparent' }, type: 'scatter',
+                    name: '±1 SD training envelope', hoverinfo: 'skip',
+                    xaxis: 'x', yaxis: 'y',
+                },
+                {
+                    x: ctGrid, y: zCos, mode: 'lines', type: 'scatter',
+                    name: '24h Reference Cosinor', line: { color: '#f59e0b', width: 2.5 },
+                    xaxis: 'x', yaxis: 'y',
+                },
+                {
+                    x: metaDB.train_ct, y: zTrain, mode: 'markers', type: 'scatter',
+                    name: 'Training CT samples', marker: { color: '#9ca3af', size: 6, opacity: 0.45 },
+                    xaxis: 'x', yaxis: 'y',
+                },
+            ];
+
+            const activeStudies = studyId === 'ALL' ? studyOrder : [studyId];
+            const gcIndices = [];
+            const fltIndices = [];
+            metaDB.samples.forEach((s, i) => {
+                if (!activeStudies.includes(s.osd_id) || Number.isNaN(perSampleVal[i])) return;
+                if (s.condition === 'ground_control') gcIndices.push(i);
+                else if (s.condition === 'flight') fltIndices.push(i);
+            });
+
+            if (studyId !== 'ALL') {
+                traces.push({
+                    x: gcIndices.map(i => metaDB.samples[i].predicted_CT),
+                    y: gcIndices.map(i => perSampleVal[i]),
+                    mode: 'markers', type: 'scatter',
+                    name: `${studyId} Ground (osc)`,
+                    marker: { color: '#10b981', size: 8, opacity: 0.85, line: { width: 0.7, color: '#07090e' } },
+                    text: gcIndices.map(i => `${metaDB.samples[i].sample_name}<br>GC | CT=${metaDB.samples[i].predicted_CT.toFixed(2)}h<br>val=${perSampleVal[i].toFixed(2)}`),
+                    hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
+                    visible: scaleKey === 'z_anchored' ? true : 'legendonly',
+                });
+                traces.push({
+                    x: fltIndices.map(i => metaDB.samples[i].predicted_CT),
+                    y: fltIndices.map(i => perSampleVal[i]),
+                    mode: 'markers', type: 'scatter',
+                    name: `${studyId} Flight (osc)`,
+                    marker: { color: '#ec4899', size: 8, opacity: 0.85, line: { width: 0.7, color: '#07090e' } },
+                    text: fltIndices.map(i => `${metaDB.samples[i].sample_name}<br>FLT | CT=${metaDB.samples[i].predicted_CT.toFixed(2)}h<br>val=${perSampleVal[i].toFixed(2)}`),
+                    hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
+                    visible: scaleKey === 'z_anchored' ? true : 'legendonly',
+                });
+            }
+
+            traces.push({
+                x: studyId === 'ALL' ? gcIndices.map(i => metaDB.samples[i].osd_id) : undefined,
+                y: gcIndices.map(i => perSampleVal[i]),
+                name: 'Ground Control', type: 'box',
                 marker: { color: '#10b981' }, boxpoints: 'all', jitter: 0.35, pointpos: 0,
-                text: gc.map(d => `${d.sample_name}<br>CT=${d.predicted_CT.toFixed(2)}h`),
+                text: gcIndices.map(i => `${metaDB.samples[i].sample_name}<br>${metaDB.samples[i].osd_id} | CT=${metaDB.samples[i].predicted_CT.toFixed(2)}h`),
                 xaxis: 'x2', yaxis: 'y2',
-            },
-            {
-                y: flt.map(d => d[scaleKey]), name: 'Spaceflight', type: 'box',
+            });
+            traces.push({
+                x: studyId === 'ALL' ? fltIndices.map(i => metaDB.samples[i].osd_id) : undefined,
+                y: fltIndices.map(i => perSampleVal[i]),
+                name: 'Spaceflight', type: 'box',
                 marker: { color: '#ec4899' }, boxpoints: 'all', jitter: 0.35, pointpos: 0,
-                text: flt.map(d => `${d.sample_name}<br>CT=${d.predicted_CT.toFixed(2)}h`),
+                text: fltIndices.map(i => `${metaDB.samples[i].sample_name}<br>${metaDB.samples[i].osd_id} | CT=${metaDB.samples[i].predicted_CT.toFixed(2)}h`),
                 xaxis: 'x2', yaxis: 'y2',
-            },
-        ];
+            });
 
-        const yTitles = {
-            z_anchored: 'Ground-Anchored Oscillation Z-score (SD)',
-            cg_zscore: 'ChronoGauge Training Z-score',
-            log2_cpm: 'Expression log2(CPM + 1)',
-        };
-        const layout = {
-            ...darkPlotTheme,
-            xaxis: { ...darkPlotTheme.xaxis, domain: [0, 0.58], title: 'Circadian Time (CT, h)', range: [0, 24], dtick: 4 },
-            yaxis: { ...darkPlotTheme.yaxis, title: 'Reference Oscillation Z-score (SD)' },
-            xaxis2: { ...darkPlotTheme.xaxis, domain: [0.66, 1.0], anchor: 'y2', title: `${studyId} Condition` },
-            yaxis2: { ...darkPlotTheme.yaxis, anchor: 'x2', title: yTitles[scaleKey], matches: scaleKey === 'z_anchored' ? 'y' : undefined },
-            margin: { l: 65, r: 25, t: 40, b: 55 },
-            legend: { orientation: 'h', y: 1.13, x: 0, font: { color: darkPlotTheme.xaxis.tickfont.color } },
-            height: 500,
-        };
+            const yTitles = {
+                z_anchored: 'Ground-Anchored Oscillation Z-score (SD)',
+                cg_zscore: 'ChronoGauge Training Z-score',
+                log2_cpm: 'Expression log2(CPM + 1)',
+            };
+            const layout = {
+                ...darkPlotTheme,
+                xaxis: { ...darkPlotTheme.xaxis, domain: [0, 0.54], title: 'Circadian Time (CT, h)', range: [0, 24], dtick: 4 },
+                yaxis: { ...darkPlotTheme.yaxis, title: 'Reference Oscillation Z-score (SD)' },
+                xaxis2: { ...darkPlotTheme.xaxis, domain: [0.62, 1.0], anchor: 'y2', title: studyId === 'ALL' ? 'Spaceflight Cohorts' : `${studyId} Condition` },
+                yaxis2: { ...darkPlotTheme.yaxis, anchor: 'x2', title: yTitles[scaleKey], matches: scaleKey === 'z_anchored' ? 'y' : undefined },
+                boxmode: studyId === 'ALL' ? 'group' : undefined,
+                margin: { l: 65, r: 25, t: 45, b: 55 },
+                legend: { orientation: 'h', y: 1.13, x: 0, font: { color: darkPlotTheme.xaxis.tickfont.color } },
+                height: 510,
+            };
 
-        Plotly.newPlot('plot-xai', traces, layout, { responsive: true, displayModeBar: false });
+            Plotly.newPlot('plot-xai', traces, layout, { responsive: true, displayModeBar: false });
 
-        const s0 = samp[0] || { logFC: 0, adj_p_val: 1, delta_shift_min: 0, tissue: '', light_regime: '' };
-        const labelSym = meta.symbol !== meta.gene ? `${meta.symbol} (${meta.gene})` : meta.gene;
-        document.getElementById('xai-stats').innerHTML =
-            `<strong>Reporter:</strong> ${labelSym} — ${meta.description} | ` +
-            `<strong>Ensemble:</strong> <strong>${meta.n_models}/100</strong> models (Phase bin <strong>${meta.phase_bin}h</strong>, Peak <strong>${meta.acrophase_h}h</strong>, ΔMAE = <strong>+${meta.delta_mae_min} min</strong>) | ` +
-            `<strong>${studyId} (${s0.tissue}, ${s0.light_regime}):</strong> log2FC = <strong>${s0.logFC.toFixed(2)}</strong>, FDR = <strong>${s0.adj_p_val.toExponential(2)}</strong>, Counterfactual Δshift = <strong>${s0.delta_shift_min >= 0 ? '+' : ''}${s0.delta_shift_min.toFixed(2)} min</strong>`;
+            const labelSym = symField ? `${symField} (${agi})` : agi;
+            const rhyStr = meta2dQ !== null ? `Peak ${phaseH}h (MetaCycle BH.Q = ${meta2dQ.toExponential(2)})` : `Cosinor Peak ${phaseH}h (No Meta2D Q)`;
+            const aiStr = nModels > 0 ? `<strong>${nModels}/100</strong> ChronoGauge sub-models` : `<strong>0/100</strong> ChronoGauge sub-models (not in SFS ensemble)`;
+            let studyStatHtml = '';
+            if (studyId === 'ALL') {
+                studyStatHtml = studyOrder.map((sid, sIdx) => {
+                    const [lfc, fdr] = rec.d[sIdx] || [null, null];
+                    return lfc !== null ? `<strong>${sid}:</strong> log2FC=${lfc >= 0 ? '+' : ''}${lfc.toFixed(2)} (FDR=${fdr.toExponential(1)})` : `<strong>${sid}:</strong> N/A`;
+                }).join(' &nbsp;|&nbsp; ');
+            } else {
+                const sIdx = studyOrder.indexOf(studyId);
+                const [lfc, fdr, cf] = rec.d[sIdx] || [null, null, null];
+                studyStatHtml = lfc !== null
+                    ? `<strong>${studyId}:</strong> log2FC = <strong>${lfc >= 0 ? '+' : ''}${lfc.toFixed(2)}</strong>, FDR = <strong>${fdr.toExponential(2)}</strong>` +
+                      (cf !== null ? `, Counterfactual Δshift = <strong>${cf >= 0 ? '+' : ''}${cf.toFixed(2)} min</strong>` : '')
+                    : `<strong>${studyId}:</strong> Not detected in study matrix`;
+            }
+            document.getElementById('xai-stats').innerHTML =
+                `<strong>Gene:</strong> ${labelSym}${desc ? ' — ' + desc : ''} &nbsp;|&nbsp; ` +
+                `<strong>Rhythmicity:</strong> ${rhyStr} &nbsp;|&nbsp; <strong>AI Weight:</strong> ${aiStr}<br>${studyStatHtml}`;
+        }).catch(err => {
+            document.getElementById('xai-stats').innerHTML = `<span style="color:#ec4899;">Error loading ${agi}: ${err.message}</span>`;
+        });
     }
 
     // Trigger all initial plot renders
