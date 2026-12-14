@@ -12,7 +12,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import rcParams
-from matplotlib.patches import Wedge
+from matplotlib.patches import Wedge, Patch
+import matplotlib.colors
 from matplotlib.lines import Line2D
 from pathlib import Path
 
@@ -540,6 +541,311 @@ def figS6_model_uncertainty(per_study_df, predictions_df, output_dir):
 
     plt.tight_layout()
     return save_figure(fig, output_dir, 'figS6_model_uncertainty')
+
+
+def _fdr_stars(p):
+    """Format FDR significance threshold into compact stars."""
+    if pd.isna(p):
+        return 'ns'
+    if p < 0.001:
+        return '***'
+    if p < 0.01:
+        return '**'
+    if p < 0.05:
+        return '*'
+    return 'ns'
+
+
+def fig7_xai_reporter_oscillations(osc_df, pts_df, flight_expr_df, output_dir):
+    """Figure 7: Explainable AI (XAI) reporter gene circadian oscillations paired with
+    Ground Control vs. Spaceflight expression box plots for OSD-321 and OSD-193.
+    Covers six flagship SFS reporter genes across all six 4-hour circadian phase bins.
+    """
+    panel_specs = [
+        ('AT4G38960', 'A', 'Dawn (0-4 h bin)'),
+        ('AT1G06040', 'B', 'Morning (4-8 h bin)'),
+        ('AT4G26130', 'C', 'Midday (8-12 h bin)'),
+        ('AT5G06690', 'D', 'Afternoon (12-16 h bin)'),
+        ('AT2G18230', 'E', 'Dusk (16-20 h bin)'),
+        ('AT1G37130', 'F', 'Night (20-24 h bin)'),
+    ]
+
+    fig = plt.figure(figsize=(18, 13.5))
+    outer_gs = fig.add_gridspec(3, 2, hspace=0.40, wspace=0.18, top=0.91, bottom=0.06, left=0.06, right=0.98)
+
+    rng = np.random.default_rng(42)
+
+    for idx, (gene_id, panel_letter, bin_label) in enumerate(panel_specs):
+        r_idx = idx // 2
+        c_idx = idx % 2
+        inner_gs = outer_gs[r_idx, c_idx].subgridspec(1, 2, width_ratios=[2.05, 1.45], wspace=0.08)
+        ax_osc = fig.add_subplot(inner_gs[0])
+        ax_box = fig.add_subplot(inner_gs[1], sharey=ax_osc)
+
+        g_osc = osc_df[osc_df['gene'] == gene_id].sort_values('ct_grid')
+        g_pts = pts_df[pts_df['gene'] == gene_id]
+        g_fe = flight_expr_df[flight_expr_df['gene'] == gene_id]
+
+        sym = g_osc['symbol'].iloc[0] if len(g_osc) > 0 else gene_id
+        disp_name = f"{sym} ({gene_id})" if sym != gene_id else gene_id
+        n_mod = int(g_fe['n_models'].iloc[0]) if len(g_fe) > 0 else 0
+        phi_h = float(g_osc['meta2d_phase'].iloc[0]) if len(g_osc) > 0 else 0.0
+
+        # --- Left panel: 24h circadian oscillation ---
+        ax_osc.axvspan(22.0, 23.5, color='#FFE8C2', alpha=0.45, zorder=0)
+        if len(g_pts) > 0:
+            ax_osc.scatter(g_pts['ct_mod24'], g_pts['z_train'], color='#6B7280',
+                           alpha=0.35, s=14, edgecolors='none', zorder=1)
+        if len(g_osc) > 0:
+            ax_osc.fill_between(g_osc['ct_grid'], g_osc['z_lower'], g_osc['z_upper'],
+                                color=PHYLO_COLORS['green'], alpha=0.18, zorder=2)
+            ax_osc.plot(g_osc['ct_grid'], g_osc['z_cosinor'], color='#2F6B1E',
+                        linewidth=2.2, zorder=3)
+            peak_ct = float(g_osc.loc[g_osc['z_cosinor'].idxmax(), 'ct_grid'])
+            peak_z = float(g_osc['z_cosinor'].max())
+            ax_osc.axvline(peak_ct, color='#2F6B1E', linestyle=':', linewidth=1.1, alpha=0.75)
+            ax_osc.scatter([peak_ct], [peak_z], color='#2F6B1E', marker='*', s=75, zorder=5)
+
+        # Plot OSD-321 & OSD-193 group medians at their predicted CTs on the wave
+        for study_id, marker_shape in [('OSD-321', 'o'), ('OSD-193', 's')]:
+            s_sub = g_fe[g_fe['osd_id'] == study_id]
+            for cond, col in [('ground_control', PHYLO_COLORS['blue']), ('flight', PHYLO_COLORS['orange'])]:
+                c_sub = s_sub[s_sub['condition'] == cond]
+                if len(c_sub) > 0:
+                    ct_med = float(c_sub['predicted_CT'].median())
+                    z_med = float(c_sub['z_anchored'].median())
+                    ax_osc.scatter([ct_med], [z_med], color=col, marker=marker_shape,
+                                   s=42, edgecolors='black', linewidths=0.6, zorder=6)
+
+        ax_osc.axhline(0, color='#9CA3AF', linestyle='--', linewidth=0.8, alpha=0.5)
+        ax_osc.set_xlim(0, 24)
+        ax_osc.set_xticks([0, 4, 8, 12, 16, 20, 24])
+        ax_osc.set_xlabel('Circadian Time (CT, h)', fontsize=9)
+        if c_idx == 0:
+            ax_osc.set_ylabel('Oscillation Z-score (SD)', fontsize=9)
+        ax_osc.set_title(
+            f"{panel_letter}  {bin_label}: {disp_name} [{n_mod}/100 models, peak {phi_h:.1f} h]",
+            loc='left', fontweight='bold', fontsize=10, pad=8
+        )
+
+        # --- Right panel: Coupled Ground vs Flight box plots (OSD-321 & OSD-193) ---
+        box_positions = [0.85, 1.40, 2.40, 2.95]
+        box_groups = [
+            ('OSD-321', 'ground_control', PHYLO_COLORS['blue'], 0.85),
+            ('OSD-321', 'flight', PHYLO_COLORS['orange'], 1.40),
+            ('OSD-193', 'ground_control', PHYLO_COLORS['blue'], 2.40),
+            ('OSD-193', 'flight', PHYLO_COLORS['orange'], 2.95),
+        ]
+
+        all_vals = []
+        for study_id, cond, col, pos in box_groups:
+            vals = g_fe[(g_fe['osd_id'] == study_id) & (g_fe['condition'] == cond)]['z_anchored'].dropna().values
+            all_vals.extend(vals.tolist())
+            if len(vals) == 0:
+                continue
+            bp = ax_box.boxplot(
+                [vals], positions=[pos], widths=0.40, patch_artist=True, showfliers=False,
+                medianprops={'color': 'black', 'linewidth': 1.5},
+                whiskerprops={'color': '#4B5563', 'linewidth': 1.0},
+                capprops={'color': '#4B5563', 'linewidth': 1.0},
+            )
+            bp['boxes'][0].set_facecolor(col)
+            bp['boxes'][0].set_alpha(0.68)
+            bp['boxes'][0].set_edgecolor('#1F2937')
+            x_jit = rng.normal(pos, 0.055, size=len(vals))
+            ax_box.scatter(x_jit, vals, color=col, edgecolors='black', linewidths=0.35,
+                           alpha=0.85, s=16, zorder=4)
+
+        ax_box.axhline(0, color='#9CA3AF', linestyle='--', linewidth=0.8, alpha=0.5)
+        ax_box.axvline(1.90, color='#D1D5DB', linestyle='-', linewidth=0.8)
+        ax_box.set_xlim(0.45, 3.35)
+        ax_box.set_xticks([1.125, 2.675])
+        ax_box.set_xticklabels(['OSD-321\n(Seedling)', 'OSD-193\n(Root)'], fontsize=8.5)
+        ax_box.tick_params(axis='y', labelleft=False)
+        ax_box.spines['left'].set_alpha(0.35)
+        ax_box.set_xlabel('Flight Cohorts', fontsize=9)
+
+        # Compute shared y-limits with top headroom for significance annotations
+        y_cand = list(all_vals)
+        if len(g_pts) > 0:
+            y_cand.extend(g_pts['z_train'].tolist())
+        if len(g_osc) > 0:
+            y_cand.extend(g_osc['z_upper'].tolist())
+            y_cand.extend(g_osc['z_lower'].tolist())
+        y_min = min(y_cand) if y_cand else -2.5
+        y_max = max(y_cand) if y_cand else 2.5
+        yrange = max(y_max - y_min, 1.5)
+        ax_osc.set_ylim(y_min - 0.12 * yrange, y_max + 0.34 * yrange)
+
+        # Annotate FDR stars and log2FC above each study pair
+        for study_id, p_left, p_right in [('OSD-321', 0.85, 1.40), ('OSD-193', 2.40, 2.95)]:
+            s_sub = g_fe[g_fe['osd_id'] == study_id]
+            if len(s_sub) == 0:
+                continue
+            pair_max = float(s_sub['z_anchored'].max())
+            fdr = float(s_sub['adj_p_val'].iloc[0])
+            lfc = float(s_sub['logFC'].iloc[0])
+            stars = _fdr_stars(fdr)
+            y_bar = pair_max + 0.08 * yrange
+            h_tick = 0.035 * yrange
+            ax_box.plot([p_left, p_left, p_right, p_right],
+                        [y_bar, y_bar + h_tick, y_bar + h_tick, y_bar],
+                        color='#111827', linewidth=0.9)
+            label_txt = f"{stars}\n({lfc:+.2f})" if stars != 'ns' else "ns"
+            ax_box.text((p_left + p_right) / 2.0, y_bar + h_tick + 0.015 * yrange,
+                        label_txt, ha='center', va='bottom', fontsize=7.5,
+                        fontweight='bold' if stars != 'ns' else 'normal',
+                        color='#B91C1C' if stars != 'ns' else '#4B5563')
+
+    # Shared top figure title & legend
+    legend_handles = [
+        Line2D([0], [0], color='#2F6B1E', lw=2.2, label='24 h Reference Cosinor Oscillation (±1 SD)'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor='#6B7280', alpha=0.5, markersize=6, label='Training Time-Course Samples'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor=PHYLO_COLORS['blue'], markeredgecolor='k', markersize=7, label='Ground Control (● OSD-321, ■ OSD-193)'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor=PHYLO_COLORS['orange'], markeredgecolor='k', markersize=7, label='Spaceflight (● OSD-321, ■ OSD-193)'),
+        Patch(facecolor='#FFE8C2', edgecolor='none', alpha=0.6, label='Harvest CT Window (22.0-23.5 h)'),
+    ]
+    fig.legend(handles=legend_handles, loc='upper center', bbox_to_anchor=(0.5, 0.965),
+               ncol=5, fontsize=9, frameon=True, framealpha=0.95)
+    fig.suptitle(
+        'Explainable AI (XAI): ChronoGauge Reporter Oscillations & Spaceflight Dysregulation',
+        fontsize=14, fontweight='bold', y=0.992
+    )
+    return save_figure(fig, output_dir, 'fig7_xai_reporter_oscillations')
+
+
+def figS9_xai_feature_attribution(genes_df, cf_df, flight_expr_df, output_dir):
+    """Supplementary Figure S9: Neural XAI attribution ranking, counterfactual
+    Flight-to-Ground phase swap drivers, and 5-study reporter box plots.
+    """
+    fig = plt.figure(figsize=(17, 12.5))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.15, 1.0], hspace=0.35, wspace=0.28,
+                          top=0.92, bottom=0.07, left=0.09, right=0.96)
+
+    # --- Panel A: Top 20 ChronoGauge SFS reporters by ensemble frequency & delta MAE ---
+    ax_a = fig.add_subplot(gs[0, 0])
+    top20 = genes_df.head(20).iloc[::-1].copy()
+    labels_a = [
+        f"{r['symbol']} ({r['gene']})" if str(r['symbol']) != str(r['gene']) else str(r['gene'])
+        for _, r in top20.iterrows()
+    ]
+    y_pos = np.arange(len(top20))
+    cmap = plt.get_cmap('twilight_shifted')
+    norm = matplotlib.colors.Normalize(vmin=0, vmax=24)
+    colors_a = [cmap(norm(float(p))) if pd.notna(p) else '#6B7280' for p in top20['meta2d_phase']]
+
+    ax_a.barh(y_pos, top20['n_models'], color=colors_a, edgecolor='#1F2937', linewidth=0.5, alpha=0.88)
+    ax_a.set_yticks(y_pos)
+    ax_a.set_yticklabels(labels_a, fontsize=8)
+    ax_a.set_xlabel('Ensemble Inclusion Frequency (sub-models of 100)', fontsize=9.5)
+    ax_a.set_title('A  Top 20 ChronoGauge SFS Reporter Genes (colored by peak CT)', loc='left', fontweight='bold', fontsize=11)
+
+    for i, (_, r) in enumerate(top20.iterrows()):
+        dmae = r['delta_mae_min']
+        ax_a.text(r['n_models'] + 0.4, i, f"+{dmae:.1f}m" if dmae >= 0 else f"{dmae:.1f}m",
+                  va='center', fontsize=7.5, color='#374151')
+    ax_a.set_xlim(0, top20['n_models'].max() + 5.5)
+
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+    sm.set_array([])
+    cbar_a = fig.colorbar(sm, ax=ax_a, pad=0.02, fraction=0.035)
+    cbar_a.set_label('Peak CT (h)', fontsize=8.5)
+    cbar_a.set_ticks([0, 6, 12, 18, 24])
+
+    # --- Panel B: Counterfactual Flight -> Ground Gene-Swap Attribution Heatmap ---
+    ax_b = fig.add_subplot(gs[0, 1])
+    studies_order = ['OSD-321', 'OSD-193', 'OSD-281', 'OSD-38', 'OSD-522']
+    top_cf_genes = (
+        cf_df.groupby('gene')['abs_delta_shift_minutes'].max()
+        .sort_values(ascending=False).head(12).index.tolist()
+    )
+    piv_cf = cf_df[cf_df['gene'].isin(top_cf_genes)].pivot(
+        index='gene', columns='osd_id', values='delta_shift_minutes'
+    )
+    piv_cf = piv_cf.reindex(index=top_cf_genes, columns=[s for s in studies_order if s in piv_cf.columns])
+
+    sym_map = genes_df.set_index('gene')['symbol'].to_dict()
+    row_labels_b = [
+        f"{sym_map.get(g, g)} ({g})" if sym_map.get(g, g) != g else g
+        for g in piv_cf.index
+    ]
+
+    vmax_b = max(4.0, float(np.nanmax(np.abs(piv_cf.values))))
+    im = ax_b.imshow(piv_cf.values, aspect='auto', cmap='RdBu_r', vmin=-vmax_b, vmax=vmax_b)
+    ax_b.set_xticks(range(len(piv_cf.columns)))
+    ax_b.set_xticklabels(piv_cf.columns, rotation=30, ha='right', fontsize=8.5)
+    ax_b.set_yticks(range(len(piv_cf.index)))
+    ax_b.set_yticklabels(row_labels_b, fontsize=8)
+    ax_b.set_title('B  Counterfactual Flight-to-Ground Swap (ΔPhase Shift, min)', loc='left', fontweight='bold', fontsize=11)
+
+    for r_i in range(piv_cf.shape[0]):
+        for c_i in range(piv_cf.shape[1]):
+            val = piv_cf.iloc[r_i, c_i]
+            if pd.notna(val):
+                txt_col = 'white' if abs(val) > vmax_b * 0.55 else '#111827'
+                ax_b.text(c_i, r_i, f"{val:+.1f}", ha='center', va='center', fontsize=7.5, color=txt_col)
+
+    cbar_b = fig.colorbar(im, ax=ax_b, pad=0.02, fraction=0.035)
+    cbar_b.set_label('Δ Shift when swapped to GC (min)', fontsize=8.5)
+
+    # --- Panel C: 5-Study Ground vs Flight Box Plots for 4 Key Dysregulated Reporters ---
+    panel_c_genes = [
+        ('AT1G06040', 'STO / BBX24 (Morning)'),
+        ('AT4G26130', 'AT4G26130 (Midday)'),
+        ('AT5G02810', 'PRR7 (Morning Clock)'),
+        ('AT1G37130', 'NIA2 (Night Output)'),
+    ]
+    sub_gs = gs[1, :].subgridspec(1, 4, wspace=0.22)
+    rng = np.random.default_rng(7)
+
+    for g_idx, (gene_id, title_txt) in enumerate(panel_c_genes):
+        ax_c = fig.add_subplot(sub_gs[0, g_idx])
+        g_sub = flight_expr_df[flight_expr_df['gene'] == gene_id]
+        present_studies = [s for s in studies_order if s in g_sub['osd_id'].unique()]
+        all_c_vals = []
+
+        for s_i, osd_id in enumerate(present_studies):
+            base_x = s_i * 2.2
+            for cond, offset, col in [('ground_control', -0.32, PHYLO_COLORS['blue']),
+                                      ('flight', 0.32, PHYLO_COLORS['orange'])]:
+                vals = g_sub[(g_sub['osd_id'] == osd_id) & (g_sub['condition'] == cond)]['z_anchored'].dropna().values
+                all_c_vals.extend(vals.tolist())
+                if len(vals) == 0:
+                    continue
+                bp = ax_c.boxplot(
+                    [vals], positions=[base_x + offset], widths=0.48, patch_artist=True, showfliers=False,
+                    medianprops={'color': 'black', 'linewidth': 1.3},
+                    whiskerprops={'color': '#4B5563', 'linewidth': 0.9},
+                    capprops={'color': '#4B5563', 'linewidth': 0.9},
+                )
+                bp['boxes'][0].set_facecolor(col)
+                bp['boxes'][0].set_alpha(0.68)
+                ax_c.scatter(rng.normal(base_x + offset, 0.05, size=len(vals)), vals,
+                             color=col, edgecolors='black', linewidths=0.3, s=11, alpha=0.8, zorder=4)
+
+            s_rows = g_sub[g_sub['osd_id'] == osd_id]
+            fdr = float(s_rows['adj_p_val'].iloc[0]) if len(s_rows) > 0 else 1.0
+            stars = _fdr_stars(fdr)
+            if stars != 'ns' and len(s_rows) > 0:
+                ax_c.text(base_x, float(s_rows['z_anchored'].max()) + 0.15, stars,
+                          ha='center', va='bottom', fontsize=8.5, fontweight='bold', color='#B91C1C')
+
+        ax_c.axhline(0, color='#9CA3AF', linestyle='--', linewidth=0.8, alpha=0.5)
+        ax_c.set_xticks([i * 2.2 for i in range(len(present_studies))])
+        ax_c.set_xticklabels(present_studies, rotation=32, ha='right', fontsize=8)
+        ax_c.set_title(title_txt, fontweight='bold', fontsize=9.5)
+        if g_idx == 0:
+            ax_c.set_ylabel('Oscillation-anchored Z-score', fontsize=9)
+        if all_c_vals:
+            ymin_c, ymax_c = min(all_c_vals), max(all_c_vals)
+            yr_c = max(ymax_c - ymin_c, 1.5)
+            ax_c.set_ylim(ymin_c - 0.12 * yr_c, ymax_c + 0.25 * yr_c)
+
+    fig.text(0.09, 0.445, 'C  Multi-Cohort Ground Control (Blue) vs. Spaceflight (Orange) Expression Across Key Studies',
+             fontsize=11, fontweight='bold')
+    fig.suptitle('Explainable AI: ChronoGauge Feature Importance, Counterfactual Drivers, and 5-Cohort Box Plots',
+                 fontsize=13.5, fontweight='bold', y=0.97)
+    return save_figure(fig, output_dir, 'figS9_xai_feature_attribution')
 
 
 if __name__ == "__main__":

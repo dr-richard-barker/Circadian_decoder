@@ -54,3 +54,9 @@ Directory containing differential expression analysis results (flight vs ground)
 - `OSD-281_deg.csv`
 - `OSD-321_deg.csv`
 Columns include gene identifier, log2 fold change (`logFC`), average expression (`AveExpr`), t-statistic (`t`), raw p-value (`P.Value`), and false discovery rate (`adj.P.Val`).
+
+### Explainable AI (XAI) Outputs
+- **`xai_reporter_genes.csv`**: Complete catalog of the 347 ChronoGauge SFS reporter genes with ensemble inclusion counts, MetaCycle phase/amplitude/FDR, permutation `delta_mae_min`, input Jacobian norm, and counterfactual phase-shift summaries.
+- **`xai_counterfactual_attribution.csv`**: Per-study counterfactual Flight-to-Ground gene-swap phase-shift attribution (`delta_shift_minutes`, `delta_flight_variance`) across `OSD-321`, `OSD-193`, `OSD-281`, `OSD-38`, and `OSD-522`.
+- **`xai_reporter_oscillations.csv`** & **`xai_reporter_training_points.csv`**: 24-hour harmonic cosinor oscillation curves (±1 SD envelope) and empirical constant-light training samples for 24 panel reporter genes across all six 4-hour circadian phase bins.
+- **`xai_flight_reporter_expression.csv`**: Sample-level Ground Control and Spaceflight reporter expression (`cpm`, `log2_cpm`, `cg_zscore`, `z_anchored`) merged with `predicted_CT`, `circular_variance`, and differential expression statistics across the 5 key spaceflight cohorts.

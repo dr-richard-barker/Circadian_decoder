@@ -9,7 +9,6 @@ import math
 import json
 import numpy as np
 import pandas as pd
-import tensorflow as tf
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 warnings.filterwarnings('ignore')
@@ -106,6 +105,7 @@ def load_training_scaler(platform='rnaseq'):
 
 def load_ensemble(platform='rnaseq', n_models=100):
     """Load the ChronoGauge ensemble models and their feature gene sets."""
+    import tensorflow as tf
     model_dir = CG_MODELS.get(platform)
     if not model_dir or not os.path.exists(model_dir):
         raise FileNotFoundError(f"Model directory not found for platform {platform}: {model_dir}")

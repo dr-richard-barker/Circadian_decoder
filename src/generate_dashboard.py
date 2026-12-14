@@ -123,10 +123,85 @@ def prepare_data():
     tsne_df = tsne_df.merge(predictions[['sample_name', 'osd_id', 'predicted_CT']],
                             on=['sample_name', 'osd_id'], how='left')
 
-    return merged, per_study, meta_results, clock_expr, trajectory, tsne_df
+    return merged, per_study, meta_results, clock_expr, trajectory, tsne_df, prepare_xai_data()
 
 
-def create_dashboard_data_js(merged, per_study, meta_results, clock_expr, trajectory, tsne_df):
+def prepare_xai_data():
+    """Load Explainable AI reporter oscillations, attributions, and sample expression."""
+    t4_path = os.path.join(RESULTS_DIR, 'tables', 'tableS4_xai_reporter_genes.csv')
+    osc_path = os.path.join(DATA_OUT_DIR, 'xai_reporter_oscillations.csv')
+    pts_path = os.path.join(DATA_OUT_DIR, 'xai_reporter_training_points.csv')
+    fe_path = os.path.join(DATA_OUT_DIR, 'xai_flight_reporter_expression.csv')
+    cf_path = os.path.join(DATA_OUT_DIR, 'xai_counterfactual_attribution.csv')
+
+    if not all(os.path.exists(p) for p in [t4_path, osc_path, pts_path, fe_path, cf_path]):
+        return {'reporters': [], 'curves': {}, 'samples': []}
+
+    t4 = pd.read_csv(t4_path)
+    osc = pd.read_csv(osc_path)
+    pts = pd.read_csv(pts_path)
+    fe = pd.read_csv(fe_path)
+    cf = pd.read_csv(cf_path)
+
+    fig7_priority = ['AT4G38960', 'AT1G06040', 'AT4G26130', 'AT5G06690', 'AT2G18230', 'AT1G37130']
+    panel_genes = list(osc['gene'].unique())
+    t4_panel = t4[t4['gene'].isin(panel_genes)].copy()
+    t4_panel['priority'] = t4_panel['gene'].apply(lambda g: fig7_priority.index(g) if g in fig7_priority else 999)
+    t4_panel = t4_panel.sort_values(['priority', 'n_models', 'delta_mae_min'], ascending=[True, False, False])
+
+    reporters = []
+    for _, r in t4_panel.iterrows():
+        reporters.append({
+            'gene': str(r['gene']),
+            'symbol': str(r['symbol']),
+            'description': str(r['description']) if pd.notna(r['description']) else '',
+            'n_models': int(r['n_models']),
+            'phase_bin': float(r['phase_bin']) if pd.notna(r['phase_bin']) else None,
+            'acrophase_h': round(float(r['meta2d_phase']), 2) if pd.notna(r['meta2d_phase']) else None,
+            'delta_mae_min': round(float(r['delta_mae_min']), 2) if pd.notna(r['delta_mae_min']) else 0.0,
+        })
+
+    curves = {}
+    for g in panel_genes:
+        go_df = osc[osc['gene'] == g].sort_values('ct_grid')
+        gp_df = pts[pts['gene'] == g]
+        curves[g] = {
+            'ct': [round(float(v), 2) for v in go_df['ct_grid']],
+            'z_cos': [round(float(v), 3) for v in go_df['z_cosinor']],
+            'z_upper': [round(float(v), 3) for v in go_df['z_upper']],
+            'z_lower': [round(float(v), 3) for v in go_df['z_lower']],
+            'pts_ct': [round(float(v), 2) for v in gp_df['ct_mod24']],
+            'pts_z': [round(float(v), 3) for v in gp_df['z_train']],
+        }
+
+    fe_merged = fe.merge(
+        cf[['osd_id', 'gene', 'delta_shift_minutes']],
+        on=['osd_id', 'gene'],
+        how='left'
+    )
+    samples = []
+    for _, r in fe_merged.iterrows():
+        samples.append({
+            'osd_id': str(r['osd_id']),
+            'sample_name': str(r['sample_name']),
+            'condition': str(r['condition']),
+            'tissue': str(r['tissue']),
+            'light_regime': str(r['light_regime']),
+            'predicted_CT': round(float(r['predicted_CT']), 3),
+            'circular_variance': round(float(r['circular_variance']), 4),
+            'gene': str(r['gene']),
+            'z_anchored': round(float(r['z_anchored']), 3),
+            'cg_zscore': round(float(r['cg_zscore']), 3),
+            'log2_cpm': round(float(r['log2_cpm']), 3),
+            'logFC': round(float(r['logFC']), 3) if pd.notna(r['logFC']) else 0.0,
+            'adj_p_val': float(r['adj_p_val']) if pd.notna(r['adj_p_val']) else 1.0,
+            'delta_shift_min': round(float(r['delta_shift_minutes']), 2) if pd.notna(r['delta_shift_minutes']) else 0.0,
+        })
+
+    return {'reporters': reporters, 'curves': curves, 'samples': samples}
+
+
+def create_dashboard_data_js(merged, per_study, meta_results, clock_expr, trajectory, tsne_df, xai_data):
     """Create data.js with all data embedded as JSON."""
     print("Creating data.js...")
 
@@ -217,6 +292,16 @@ def create_dashboard_data_js(merged, per_study, meta_results, clock_expr, trajec
     tissues = sorted([t for t in merged['tissue'].dropna().unique().tolist() if t])
     light_regimes = sorted([l for l in merged['light_regime'].dropna().unique().tolist() if l])
 
+    # Load ABAI QC report if available
+    abai_qc_path = os.path.join(RESULTS_DIR, 'data', 'abai_qc_report.json')
+    abai_qc_data = {}
+    if os.path.exists(abai_qc_path):
+        try:
+            with open(abai_qc_path) as f:
+                abai_qc_data = json.load(f)
+        except Exception as e:
+            print(f"  Warning loading ABAI QC report: {e}")
+
     data_obj = {
         'scatter': scatter_data,
         'forest': forest_data,
@@ -239,6 +324,8 @@ def create_dashboard_data_js(merged, per_study, meta_results, clock_expr, trajec
         'studies': studies,
         'tissues': tissues,
         'light_regimes': light_regimes,
+        'abai_qc': abai_qc_data,
+        'xai': xai_data,
     }
 
     # Write data.js
@@ -353,7 +440,7 @@ def create_index_html():
             font-size: 12px;
             color: #999;
         }
-        #plot-phase, #plot-forest, #plot-fingerprint, #plot-clock, #plot-tsne {
+        #plot-phase, #plot-forest, #plot-fingerprint, #plot-clock, #plot-tsne, #plot-xai {
             width: 100%;
         }
     </style>
@@ -368,6 +455,7 @@ def create_index_html():
         <button class="tab" onclick="showTab('fingerprint', this)">Circadian Fingerprint</button>
         <button class="tab" onclick="showTab('clock', this)">Clock Genes</button>
         <button class="tab" onclick="showTab('tsne', this)">t-SNE Trajectory</button>
+        <button class="tab" onclick="showTab('xai', this)">Explainable AI (XAI)</button>
     </div>
 
     <!-- Phase Overview Panel -->
@@ -419,6 +507,30 @@ def create_index_html():
         <div id="plot-tsne" class="plot-container"></div>
     </div>
 
+    <!-- Explainable AI Panel -->
+    <div id="panel-xai" class="panel">
+        <div class="controls">
+            <label>Reporter gene:</label>
+            <select id="xai-gene" onchange="updateXaiPlot()"></select>
+            <label>Flight cohort:</label>
+            <select id="xai-study" onchange="updateXaiPlot()">
+                <option value="OSD-321">OSD-321 (Seedling, Dark)</option>
+                <option value="OSD-193">OSD-193 (Root, Veggie)</option>
+                <option value="OSD-281">OSD-281 (Root, Veggie)</option>
+                <option value="OSD-38">OSD-38 (Seedling, Dark)</option>
+                <option value="OSD-522">OSD-522 (Shoot, LD 4:2)</option>
+            </select>
+            <label>Y-axis scale:</label>
+            <select id="xai-scale" onchange="updateXaiPlot()">
+                <option value="z_anchored">Ground-Anchored Oscillation Z-score</option>
+                <option value="cg_zscore">ChronoGauge Training Z-score</option>
+                <option value="log2_cpm">log2(CPM + 1)</option>
+            </select>
+        </div>
+        <div id="plot-xai" class="plot-container"></div>
+        <div class="stats-box" id="xai-stats"></div>
+    </div>
+
     <div class="footer">
         Data: NASA GeneLab (23 studies, 603 samples) | Model: ChronoGauge (100-model ensemble) |
         Analysis: Watson-Williams test + random-effects meta-analysis (metafor)
@@ -441,6 +553,7 @@ def create_index_html():
             if (tabName === 'fingerprint') drawFingerprint();
             if (tabName === 'clock') drawClockHeatmap();
             if (tabName === 'tsne') updateTsnePlot();
+            if (tabName === 'xai') updateXaiPlot();
         }, 50);
     }
 
@@ -466,6 +579,17 @@ def create_index_html():
             opt.value = l; opt.textContent = l;
             lightSel.appendChild(opt);
         });
+        const xaiGeneSel = document.getElementById('xai-gene');
+        if (xaiGeneSel && DASHBOARD_DATA.xai && DASHBOARD_DATA.xai.reporters) {
+            DASHBOARD_DATA.xai.reporters.forEach(r => {
+                const opt = document.createElement('option');
+                opt.value = r.gene;
+                const labelSym = r.symbol !== r.gene ? `${r.symbol} (${r.gene})` : r.gene;
+                opt.textContent = `${labelSym} — ${r.n_models}/100 models, peak ${r.acrophase_h}h`;
+                xaiGeneSel.appendChild(opt);
+            });
+            xaiGeneSel.value = 'AT1G06040';
+        }
     })();
 
     // ============================================================
@@ -734,6 +858,103 @@ def create_index_html():
     }
 
     // ============================================================
+    // Panel 6: Explainable AI (XAI) Reporter Oscillation + Box Plot
+    // ============================================================
+    function updateXaiPlot() {
+        const xai = DASHBOARD_DATA.xai;
+        if (!xai || !xai.reporters || xai.reporters.length === 0) return;
+        const geneId = document.getElementById('xai-gene').value || xai.reporters[0].gene;
+        const studyId = document.getElementById('xai-study').value || 'OSD-321';
+        const scaleKey = document.getElementById('xai-scale').value || 'z_anchored';
+
+        const meta = xai.reporters.find(r => r.gene === geneId) || xai.reporters[0];
+        const curve = xai.curves[geneId];
+        const samp = xai.samples.filter(d => d.gene === geneId && d.osd_id === studyId);
+        const gc = samp.filter(d => d.condition === 'ground_control');
+        const flt = samp.filter(d => d.condition === 'flight');
+
+        const traces = [
+            {
+                x: curve.ct.concat([...curve.ct].reverse()),
+                y: curve.z_upper.concat([...curve.z_lower].reverse()),
+                fill: 'toself', fillcolor: 'rgba(117, 160, 37, 0.18)',
+                line: { color: 'transparent' }, type: 'scatter',
+                name: '±1 SD training envelope', hoverinfo: 'skip',
+                xaxis: 'x', yaxis: 'y',
+            },
+            {
+                x: curve.ct, y: curve.z_cos, mode: 'lines', type: 'scatter',
+                name: '24h Reference Cosinor', line: { color: '#75A025', width: 2.5 },
+                xaxis: 'x', yaxis: 'y',
+            },
+            {
+                x: curve.pts_ct, y: curve.pts_z, mode: 'markers', type: 'scatter',
+                name: 'Training CT samples', marker: { color: '#6B7280', size: 6, opacity: 0.45 },
+                xaxis: 'x', yaxis: 'y',
+            },
+            {
+                x: gc.map(d => d.predicted_CT),
+                y: gc.map(d => d[scaleKey]),
+                mode: 'markers', type: 'scatter',
+                name: `${studyId} Ground (osc)`,
+                marker: { color: '#0279EE', size: 8, opacity: 0.8, line: { width: 0.6, color: 'black' } },
+                text: gc.map(d => `${d.sample_name}<br>GC | CT=${d.predicted_CT.toFixed(2)}h<br>val=${d[scaleKey].toFixed(2)}`),
+                hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
+                visible: scaleKey === 'z_anchored' ? true : 'legendonly',
+            },
+            {
+                x: flt.map(d => d.predicted_CT),
+                y: flt.map(d => d[scaleKey]),
+                mode: 'markers', type: 'scatter',
+                name: `${studyId} Flight (osc)`,
+                marker: { color: '#FF9400', size: 8, opacity: 0.8, line: { width: 0.6, color: 'black' } },
+                text: flt.map(d => `${d.sample_name}<br>FLT | CT=${d.predicted_CT.toFixed(2)}h<br>val=${d[scaleKey].toFixed(2)}`),
+                hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
+                visible: scaleKey === 'z_anchored' ? true : 'legendonly',
+            },
+            {
+                y: gc.map(d => d[scaleKey]), name: 'Ground Control', type: 'box',
+                marker: { color: '#0279EE' }, boxpoints: 'all', jitter: 0.35, pointpos: 0,
+                text: gc.map(d => `${d.sample_name}<br>CT=${d.predicted_CT.toFixed(2)}h`),
+                xaxis: 'x2', yaxis: 'y2',
+            },
+            {
+                y: flt.map(d => d[scaleKey]), name: 'Spaceflight', type: 'box',
+                marker: { color: '#FF9400' }, boxpoints: 'all', jitter: 0.35, pointpos: 0,
+                text: flt.map(d => `${d.sample_name}<br>CT=${d.predicted_CT.toFixed(2)}h`),
+                xaxis: 'x2', yaxis: 'y2',
+            },
+        ];
+
+        const yTitles = {
+            z_anchored: 'Ground-Anchored Oscillation Z-score (SD)',
+            cg_zscore: 'ChronoGauge Training Z-score',
+            log2_cpm: 'Expression log2(CPM + 1)',
+        };
+        const layout = {
+            xaxis: { domain: [0, 0.58], title: 'Circadian Time (CT, h)', range: [0, 24], dtick: 4 },
+            yaxis: { title: 'Reference Oscillation Z-score (SD)' },
+            xaxis2: { domain: [0.66, 1.0], anchor: 'y2', title: `${studyId} Condition` },
+            yaxis2: { anchor: 'x2', title: yTitles[scaleKey], matches: scaleKey === 'z_anchored' ? 'y' : undefined },
+            margin: { l: 65, r: 25, t: 35, b: 55 },
+            legend: { orientation: 'h', y: 1.12, x: 0 },
+            plot_bgcolor: '#FAF9F3',
+            paper_bgcolor: 'white',
+            height: 500,
+        };
+
+        Plotly.newPlot('plot-xai', traces, layout, { responsive: true });
+
+        const s0 = samp[0] || { logFC: 0, adj_p_val: 1, delta_shift_min: 0, tissue: '', light_regime: '' };
+        const labelSym = meta.symbol !== meta.gene ? `${meta.symbol} (${meta.gene})` : meta.gene;
+        document.getElementById('xai-stats').innerHTML =
+            `<strong>Reporter:</strong> ${labelSym} — ${meta.description} | ` +
+            `<strong>Ensemble Weight:</strong> ${meta.n_models}/100 sub-models (Phase bin ${meta.phase_bin}h, Peak ${meta.acrophase_h}h, ΔMAE = +${meta.delta_mae_min} min) | ` +
+            `<strong>${studyId} (${s0.tissue}, ${s0.light_regime}):</strong> log2FC = ${s0.logFC.toFixed(2)}, FDR = ${s0.adj_p_val.toExponential(2)}, ` +
+            `Counterfactual GC-swap Δshift = ${s0.delta_shift_min >= 0 ? '+' : ''}${s0.delta_shift_min.toFixed(2)} min`;
+    }
+
+    // ============================================================
     // Initialize all plots on load
     // ============================================================
     updatePhasePlot();
@@ -773,6 +994,7 @@ just static HTML, JavaScript, and data files.
 4. **Clock Genes** — Heatmap of 11 core clock genes across samples
 5. **t-SNE Trajectory** — Non-linear embedding of circadian fingerprints,
    colorable by condition, study, or predicted CT
+6. **Explainable AI (XAI)** — 24-hour circadian oscillation curves for ChronoGauge SFS reporter genes paired with Ground Control vs. Spaceflight expression box plots across key dysregulated studies
 
 ## Deploy to GitHub Pages
 
@@ -837,10 +1059,10 @@ def main():
     download_plotly_js()
 
     # Prepare data
-    merged, per_study, meta_results, clock_expr, trajectory, tsne_df = prepare_data()
+    merged, per_study, meta_results, clock_expr, trajectory, tsne_df, xai_data = prepare_data()
 
     # Create data.js
-    create_dashboard_data_js(merged, per_study, meta_results, clock_expr, trajectory, tsne_df)
+    create_dashboard_data_js(merged, per_study, meta_results, clock_expr, trajectory, tsne_df, xai_data)
 
     # Create index.html
     create_index_html()

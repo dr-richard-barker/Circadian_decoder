@@ -6,6 +6,7 @@ echo "Starting Spaceflight Circadian Decoder analysis pipeline..."
 echo "============================================================"
 
 # Run Python analysis pipeline
+python3 src/xai_analysis.py
 python3 src/run_analysis.py
 
 # Run R-based differential expression & GSEA pathway analysis

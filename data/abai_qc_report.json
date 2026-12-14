@@ -1,0 +1,248 @@
+{
+  "timestamp": "2026-12-14T07:54:37.473489",
+  "pipeline": "Spaceflight Circadian Decoder",
+  "version": "3.0.0",
+  "qc_status": "PASSED",
+  "total_checks": 26,
+  "passed_checks": 26,
+  "failed_checks": 0,
+  "warnings": 0,
+  "categories": {
+    "Sample Accounting & Metadata": [
+      {
+        "check": "study_count_in_predictions",
+        "status": "PASSED",
+        "message": "Expected 24 studies in all_predictions.csv, found 24",
+        "details": {
+          "studies": [
+            "OSD-120",
+            "OSD-121",
+            "OSD-136",
+            "OSD-147",
+            "OSD-17",
+            "OSD-193",
+            "OSD-205",
+            "OSD-208",
+            "OSD-217",
+            "OSD-218",
+            "OSD-251",
+            "OSD-281",
+            "OSD-314",
+            "OSD-321",
+            "OSD-346",
+            "OSD-37",
+            "OSD-38",
+            "OSD-427",
+            "OSD-437",
+            "OSD-44",
+            "OSD-46",
+            "OSD-522",
+            "OSD-678",
+            "OSD-7"
+          ]
+        }
+      },
+      {
+        "check": "sample_count",
+        "status": "PASSED",
+        "message": "Prediction sample count: 615 (target: 615)",
+        "details": {
+          "sample_count": 615
+        }
+      },
+      {
+        "check": "table1_dataset_characteristics",
+        "status": "PASSED",
+        "message": "Table 1 present with 26 entries"
+      },
+      {
+        "check": "tableS1_sample_metadata",
+        "status": "PASSED",
+        "message": "Table S1 contains 1169 sample metadata entries"
+      }
+    ],
+    "ChronoGauge Predictions & Model Uncertainty": [
+      {
+        "check": "predicted_ct_range",
+        "status": "PASSED",
+        "message": "All predicted CT values in [0, 24). Min=0.002, Max=23.992",
+        "details": {
+          "min_ct": 0.0020024559476084,
+          "max_ct": 23.992154722035934
+        }
+      },
+      {
+        "check": "circular_variance_range",
+        "status": "PASSED",
+        "message": "All circular variance values in [0, 1]. Min=0.112, Max=0.785",
+        "details": {
+          "min_var": 0.1121779393403085,
+          "max_var": 0.7849106555384775
+        }
+      },
+      {
+        "check": "ensemble_submodels_utilized",
+        "status": "PASSED",
+        "message": "Ensemble model count per sample >= 80 (mean=97.9, min=92, max=100)"
+      }
+    ],
+    "Circular Statistics & Per-Study Testing": [
+      {
+        "check": "evaluated_studies_count",
+        "status": "PASSED",
+        "message": "Evaluated 23 studies in per_study_results.csv"
+      },
+      {
+        "check": "phase_shift_bounds",
+        "status": "PASSED",
+        "message": "All phase shifts within [-12, +12] hours. Min=-0.520h, Max=0.656h"
+      },
+      {
+        "check": "watson_williams_pvalues",
+        "status": "PASSED",
+        "message": "All Watson-Williams p-values in [0, 1]. Min=1.77e-07, Max=0.750"
+      }
+    ],
+    "REML Random-Effects Meta-Analysis": [
+      {
+        "check": "meta_study_count",
+        "status": "PASSED",
+        "message": "Meta-analysis includes 19 paired studies (expected 19)",
+        "details": {
+          "n_studies": 19
+        }
+      },
+      {
+        "check": "pooled_phase_advance",
+        "status": "PASSED",
+        "message": "Pooled effect size: -0.077 h (expected ~ -0.077 h)",
+        "details": {
+          "pooled_effect_h": -0.07707679602440551,
+          "p_value": 0.09164010854325884
+        }
+      },
+      {
+        "check": "heterogeneity_i2",
+        "status": "PASSED",
+        "message": "Heterogeneity I^2: 86.2% (expected ~ 86.2%)",
+        "details": {
+          "I2": 86.18860177364694
+        }
+      },
+      {
+        "check": "fork_a_significance",
+        "status": "PASSED",
+        "message": "Fork A pooled effect p-value = 0.0082 (p < 0.05 verified)",
+        "details": {
+          "fork_a_p": 0.008244065832298099,
+          "n_studies": 10
+        }
+      },
+      {
+        "check": "root_tissue_phase_advance",
+        "status": "PASSED",
+        "message": "Root tissue pooled shift: -0.17 h, p = 2.33e-06 (significant advance verified)",
+        "details": {
+          "root_shift": -0.1693965573314764,
+          "root_p": 2.330347266011019e-06
+        }
+      }
+    ],
+    "Trajectory & Machine Learning Correlation": [
+      {
+        "check": "trajectory_data_loaded",
+        "status": "PASSED",
+        "message": "Trajectory data present with 18 studies"
+      }
+    ],
+    "Transcriptional & GSEA Pathway Enrichment": [
+      {
+        "check": "circadian_gsea_pathway_present",
+        "status": "PASSED",
+        "message": "Circadian rhythm pathway found in 8 study GSEA comparisons",
+        "details": {
+          "matching_rows": 8
+        }
+      },
+      {
+        "check": "osd193_circadian_suppression",
+        "status": "PASSED",
+        "message": "OSD-193 circadian pathway NES = -2.25, FDR = 0.0044 (significant suppression confirmed)",
+        "details": {
+          "NES": -2.24657178949277,
+          "FDR": 0.0043923970554405
+        }
+      }
+    ],
+    "Explainable AI (XAI) & Reporter Gene Attribution": [
+      {
+        "check": "xai_reporter_gene_catalog",
+        "status": "PASSED",
+        "message": "Table S4 catalogs 347 unique SFS reporters across 6 phase bins (all Q < 0.05)",
+        "details": {
+          "n_genes": 347,
+          "phase_bins": [
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0
+          ]
+        }
+      },
+      {
+        "check": "xai_ensemble_slot_coverage",
+        "status": "PASSED",
+        "message": "Top reporter STO (AT1G06040) in 28/100 models; total slots=1867",
+        "details": {
+          "top_gene": "AT1G06040",
+          "top_n_models": 28,
+          "total_slots": 1867
+        }
+      },
+      {
+        "check": "xai_cohort_expression_and_counterfactuals",
+        "status": "PASSED",
+        "message": "Cached XAI expression (3168 rows) & counterfactuals (155 rows) cover all 5 key cohorts",
+        "details": {
+          "studies": [
+            "OSD-193",
+            "OSD-281",
+            "OSD-321",
+            "OSD-38",
+            "OSD-522"
+          ]
+        }
+      },
+      {
+        "check": "xai_figures_generated",
+        "status": "PASSED",
+        "message": "Figure 7 (reporter oscillations + box plots) and Supplementary Figure S9 (XAI attribution) present in PNG and SVG"
+      }
+    ],
+    "Manuscript & Reporting Concordance": [
+      {
+        "check": "manuscript_studies_quoted",
+        "status": "PASSED",
+        "message": "Manuscript correctly cites 24 studies"
+      },
+      {
+        "check": "manuscript_samples_quoted",
+        "status": "PASSED",
+        "message": "Manuscript correctly cites ~615 samples"
+      },
+      {
+        "check": "manuscript_pooled_shift_quoted",
+        "status": "PASSED",
+        "message": "Manuscript correctly cites -0.08 h pooled phase advance"
+      },
+      {
+        "check": "manuscript_xai_concordance",
+        "status": "PASSED",
+        "message": "Manuscript references Figure 7, Supplementary Figure S9, and XAI reporter oscillation findings"
+      }
+    ]
+  },
+  "pass_rate_pct": 100.0
+}

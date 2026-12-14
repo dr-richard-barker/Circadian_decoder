@@ -4,6 +4,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](requirements.txt)
 [![R 4.4+](https://img.shields.io/badge/R-4.4+-blue.svg)](src/enrichment_analysis.R)
 [![Interactive Dashboard](https://img.shields.io/badge/Interactive-Dashboard-blueviolet.svg)](https://dr-richard-barker.github.io/Circadian_decoder/)
+[![ABAI QC: 100% Passed](https://img.shields.io/badge/ABAI%20QC-100%25%20Passed-brightgreen.svg)](data/abai_qc_report.json)
+[![CoSE Ecosystem](https://img.shields.io/badge/CoSE-Ecosystem-0279EE.svg)](https://dr-richard-barker.github.io/Plant_response_to_radiation/)
 
 Deep learning analysis of circadian clock phase disruption in spaceflight-grown *Arabidopsis thaliana* using ChronoGauge and NASA GeneLab transcriptomics data.
 
@@ -28,6 +30,7 @@ The analysis spans **24 studies**, **615 samples**, **13 ecotypes**, and **12 ha
 *   **Light Modulation**: The phase advance is significant in dark-grown samples (pooled shift = $-0.20$ h, $p = 0.036$, $k = 6$). Continuous light grown samples show no significant shift ($+0.002$ h, $p = 0.98$), suggesting photic entrainment overrides spaceflight-induced perturbations.
 *   **Circadian Trajectory Correlation**: Multivariate t-SNE embedding of the 100-dimensional sub-model predictions shows that centroid separation between flight and ground clusters correlates strongly with absolute phase shift magnitude (Spearman $\rho = 0.633$, $p = 0.005$).
 *   **Transcriptional Suppression**: Gene Set Enrichment Analysis (fgsea) links the phase advance in root study OSD-193 to significant downregulation of the circadian rhythm pathway (GO:0007623, NES = $-2.25$, FDR = 0.004), with core oscillator genes (*LHY*, *TOC1*, *PRR5*, *CCA1*) among the leading edge.
+*   **Explainable AI (XAI) Reporter Oscillations**: Decomposing ChronoGauge's 100 neural networks reveals 347 SFS-selected circadian reporter genes across six 4-hour phase bins; pairing their 24-hour reference oscillations with Ground vs. Spaceflight box plots exposes multi-phase amplitude damping in Veggie roots (`OSD-193`, led by *STO/BBX24*) and inter-reporter desynchronization in dark seedlings (`OSD-321`, led by *PRR7* and *NIA2*).
 
 ---
 
@@ -53,6 +56,7 @@ Circadian_decoder/
 │   ├── chronogauge_apply.py  # ChronoGauge ensemble inference
 │   ├── statistical_analysis.py # Circular tests & REML meta-analysis
 │   ├── trajectory_analysis.py # t-SNE / PCA dimensionality reduction
+│   ├── xai_analysis.py       # Explainable AI reporter attribution & oscillations
 │   ├── enrichment_analysis.R # limma-voom DEG + fgsea pathway analysis
 │   ├── generate_dashboard.py # Plots & dashboard data assembler
 │   ├── regenerate_figures.py # Regenerates figures from cache
@@ -110,6 +114,17 @@ If you only want to regenerate the manuscript figures and tables from the cached
 python3 src/regenerate_figures.py
 ```
 
+### Run the ABAI QC Audit Suite
+
+To run the automated Quality Control (QC) validation suite across all 24 studies, model predictions, circular statistical tests, REML meta-analysis, and cross-references:
+```bash
+python3 src/abai_qc_check.py
+```
+Or run the full test suite with pytest:
+```bash
+python3 -m pytest tests/ -v
+```
+
 ---
 
 ## Interactive Dashboard & Research Portal
@@ -118,7 +133,7 @@ The live research portal and interactive dashboard are deployed at [https://dr-r
 
 The portal is a self-contained, responsive web application that presents:
 1. A summary of the npj Microgravity manuscript.
-2. The interactive Plotly dashboard views (Phase Overview, Forest Plot, Circadian Fingerprint, Clock Genes Heatmap, and t-SNE Trajectories).
+2. The interactive Plotly dashboard views (Phase Overview, Forest Plot, Circadian Fingerprint, Clock Genes Heatmap, t-SNE Trajectories, and Explainable AI Reporter Oscillations & Box Plots).
 3. A Figure Explorer suite with high-resolution main and supplementary figures.
 4. Local replication instructions.
 

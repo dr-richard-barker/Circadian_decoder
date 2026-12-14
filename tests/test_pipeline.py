@@ -6,6 +6,11 @@ Run with: python -m pytest tests/test_pipeline.py -v
 """
 import os
 import sys
+
+# Ensure Keras/TF looks in /tmp instead of user home to avoid sandbox permission errors
+os.environ['KERAS_HOME'] = '/tmp/.keras'
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
+
 import json
 import numpy as np
 import pandas as pd
@@ -272,6 +277,54 @@ class TestIntegration:
         assert len(df) > 5
         assert 'phase_shift_hours' in df.columns
         assert 'p_value' in df.columns
+
+
+class TestXAIAnalysis:
+    """Unit and integration tests for Explainable AI (XAI) reporter analysis."""
+
+    def test_cosinor_curve_recovery(self):
+        from xai_analysis import fit_cosinor_curve
+        ct = np.arange(0, 24, 2)
+        # Pure cosine peaking at CT 6.0 h
+        z = np.cos(2.0 * np.pi * (ct - 6.0) / 24.0)
+        ct_grid, z_grid, resid_sd, amp, acro_h = fit_cosinor_curve(ct, z, grid_step=0.5)
+        assert len(ct_grid) == 49
+        assert abs(amp - 1.0) < 1e-4
+        assert abs(acro_h - 6.0) < 1e-4
+        assert resid_sd < 1e-6
+
+    @pytest.mark.skipif(
+        not os.path.exists(os.path.join(DATA_OUT_DIR, 'xai_reporter_genes.csv')),
+        reason="XAI analysis not run"
+    )
+    def test_xai_outputs_schema(self):
+        genes_df = pd.read_csv(os.path.join(DATA_OUT_DIR, 'xai_reporter_genes.csv'))
+        assert len(genes_df) == 347
+        assert genes_df['n_models'].sum() == 1867
+        assert genes_df.iloc[0]['gene'] == 'AT1G06040'
+
+        fe_df = pd.read_csv(os.path.join(DATA_OUT_DIR, 'xai_flight_reporter_expression.csv'))
+        assert {'OSD-321', 'OSD-193', 'OSD-281', 'OSD-38', 'OSD-522'}.issubset(set(fe_df['osd_id'].unique()))
+        assert {'z_anchored', 'cg_zscore', 'log2_cpm', 'predicted_CT'}.issubset(set(fe_df.columns))
+
+    @pytest.mark.skipif(
+        not os.path.exists(os.path.join(DATA_DIR, 'OSD-522', 'GLDS-522_rna_seq_RSEM_Unnormalized_Counts_rRNArm_GLbulkRNAseq.csv')),
+        reason="OSD-522 counts not present"
+    )
+    def test_h5_ensemble_parity_osd522(self):
+        from xai_analysis import load_h5_ensemble, load_study_expression, predict_from_scaled, circular_error_minutes, CG_DATA
+        from sklearn.preprocessing import StandardScaler
+        xt = pd.read_csv(os.path.join(CG_DATA, 'expression_matrices', 'x_training.csv'), index_col=0)
+        scaler = StandardScaler().fit(xt.T)
+        expr = load_study_expression('OSD-522', xt.index)
+        x_aln = expr.reindex(xt.index).fillna(0.0)
+        x_scaled = pd.DataFrame(scaler.transform(x_aln.T).T, index=xt.index, columns=x_aln.columns)
+        ensemble = load_h5_ensemble(100)
+        res_df, _ = predict_from_scaled(x_scaled, ensemble)
+        cached = pd.read_csv(os.path.join(DATA_OUT_DIR, 'all_predictions.csv'))
+        c522 = cached[cached['osd_id'] == 'OSD-522'].set_index('sample_name')
+        err_min = np.abs(circular_error_minutes(res_df.loc[c522.index, 'predicted_CT'].values, c522['predicted_CT'].values))
+        assert np.max(err_min) < 0.05
 
 
 if __name__ == '__main__':

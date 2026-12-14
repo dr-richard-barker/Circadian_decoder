@@ -44,3 +44,9 @@ tmp/
 # Large vendored files (loaded via CDN with local fallback)
 dashboard/plotly.min.js
 plotly.min.js
+
+# Cached GeneLab OSDR downloads (re-acquired by data_acquisition.py)
+genelab_data/OSD-193/
+genelab_data/OSD-281/
+genelab_data/OSD-321/
+genelab_data/OSD-38/

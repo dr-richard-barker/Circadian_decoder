@@ -1,0 +1,1390 @@
+{
+  "AT1G01190": {
+    "symbol": "CYP78A8",
+    "name": "cytochrome P450, family 78, subfamily A, polypeptide 8"
+  },
+  "AT1G01910": {
+    "symbol": "AT1G01910",
+    "name": "P-loop containing nucleoside triphosphate hydrolases superfamily protein"
+  },
+  "AT1G03130": {
+    "symbol": "PSAD-2",
+    "name": "photosystem I subunit D-2"
+  },
+  "AT1G03740": {
+    "symbol": "AT1G03740",
+    "name": "Protein kinase superfamily protein"
+  },
+  "AT1G05710": {
+    "symbol": "AT1G05710",
+    "name": "basic helix-loop-helix (bHLH) DNA-binding superfamily protein"
+  },
+  "AT1G06002": {
+    "symbol": "AT1G06002",
+    "name": "ncRNA"
+  },
+  "AT1G06040": {
+    "symbol": "STO",
+    "name": "B-box zinc finger family protein"
+  },
+  "AT1G06110": {
+    "symbol": "SKIP16",
+    "name": "SKP1/ASK-interacting protein 16"
+  },
+  "AT1G06680": {
+    "symbol": "PSBP-1",
+    "name": "photosystem II subunit P-1"
+  },
+  "AT1G07010": {
+    "symbol": "SLP1",
+    "name": "Calcineurin-like metallo-phosphoesterase superfamily protein"
+  },
+  "AT1G07180": {
+    "symbol": "NDA1",
+    "name": "alternative NAD(P)H dehydrogenase 1"
+  },
+  "AT1G07280": {
+    "symbol": "AT1G07280",
+    "name": "Tetratricopeptide repeat (TPR)-like superfamily protein"
+  },
+  "AT1G08980": {
+    "symbol": "AMI1",
+    "name": "amidase 1"
+  },
+  "AT1G09340": {
+    "symbol": "CRB",
+    "name": "chloroplast RNA binding protein"
+  },
+  "AT1G10155": {
+    "symbol": "PP2-A10",
+    "name": "phloem protein 2-A10"
+  },
+  "AT1G10370": {
+    "symbol": "ERD9",
+    "name": "Glutathione S-transferase family protein"
+  },
+  "AT1G13080": {
+    "symbol": "CYP71B2",
+    "name": "cytochrome P450, family 71, subfamily B, polypeptide 2"
+  },
+  "AT1G13560": {
+    "symbol": "AAPT1",
+    "name": "aminoalcoholphosphotransferase 1"
+  },
+  "AT1G13650": {
+    "symbol": "AT1G13650",
+    "name": "uncharacterized protein"
+  },
+  "AT1G13990": {
+    "symbol": "AT1G13990",
+    "name": "plant/protein"
+  },
+  "AT1G14280": {
+    "symbol": "PKS2",
+    "name": "phytochrome kinase substrate 2"
+  },
+  "AT1G14290": {
+    "symbol": "SBH2",
+    "name": "sphingoid base hydroxylase 2"
+  },
+  "AT1G14700": {
+    "symbol": "PAP3",
+    "name": "purple acid phosphatase 3"
+  },
+  "AT1G15690": {
+    "symbol": "AVP1",
+    "name": "Inorganic H pyrophosphatase family protein"
+  },
+  "AT1G16240": {
+    "symbol": "SYP51",
+    "name": "syntaxin of plants 51"
+  },
+  "AT1G16410": {
+    "symbol": "CYP79F1",
+    "name": "cytochrome p450 79f1"
+  },
+  "AT1G17050": {
+    "symbol": "SPS2",
+    "name": "solanesyl diphosphate synthase 2"
+  },
+  "AT1G17360": {
+    "symbol": "AT1G17360",
+    "name": "LOW protein: protein phosphatase 1 regulatory subunit-like protein"
+  },
+  "AT1G17455": {
+    "symbol": "ELF4-L4",
+    "name": "ELF4-like 4"
+  },
+  "AT1G18060": {
+    "symbol": "AT1G18060",
+    "name": "microbial collagenase"
+  },
+  "AT1G19510": {
+    "symbol": "RL5",
+    "name": "RAD-like 5"
+  },
+  "AT1G20696": {
+    "symbol": "HMGB3",
+    "name": "high mobility group B3"
+  },
+  "AT1G20950": {
+    "symbol": "AT1G20950",
+    "name": "Phosphofructokinase family protein"
+  },
+  "AT1G21500": {
+    "symbol": "AT1G21500",
+    "name": "uncharacterized protein"
+  },
+  "AT1G21750": {
+    "symbol": "PDIL1-1",
+    "name": "PDI-like 1-1"
+  },
+  "AT1G21920": {
+    "symbol": "AT1G21920",
+    "name": "Histone H3 K4-specific methyltransferase SET7/9 family protein"
+  },
+  "AT1G22640": {
+    "symbol": "MYB3",
+    "name": "myb domain protein 3"
+  },
+  "AT1G22940": {
+    "symbol": "TH1",
+    "name": "thiamine biosynthesis protein"
+  },
+  "AT1G26560": {
+    "symbol": "BGLU40",
+    "name": "beta glucosidase 40"
+  },
+  "AT1G28395": {
+    "symbol": "AT1G28395",
+    "name": "uncharacterized protein"
+  },
+  "AT1G30210": {
+    "symbol": "TCP24",
+    "name": "TEOSINTE BRANCHED 1, cycloidea, and PCF family 24"
+  },
+  "AT1G31190": {
+    "symbol": "IMPL1",
+    "name": "myo-inositol monophosphatase like 1"
+  },
+  "AT1G31330": {
+    "symbol": "PSAF",
+    "name": "photosystem I subunit F"
+  },
+  "AT1G32080": {
+    "symbol": "LrgB",
+    "name": "uncharacterized protein"
+  },
+  "AT1G32790": {
+    "symbol": "CID11",
+    "name": "CTC-interacting domain 11"
+  },
+  "AT1G33970": {
+    "symbol": "AT1G33970",
+    "name": "P-loop containing nucleoside triphosphate hydrolases superfamily protein"
+  },
+  "AT1G37130": {
+    "symbol": "NIA2",
+    "name": "nitrate reductase 2"
+  },
+  "AT1G41830": {
+    "symbol": "SKS6",
+    "name": "SKU5-similar 6"
+  },
+  "AT1G42970": {
+    "symbol": "GAPB",
+    "name": "glyceraldehyde-3-phosphate dehydrogenase B subunit"
+  },
+  "AT1G44000": {
+    "symbol": "AT1G44000",
+    "name": "STAY-GREEN-like protein"
+  },
+  "AT1G48100": {
+    "symbol": "AT1G48100",
+    "name": "Pectin lyase-like superfamily protein"
+  },
+  "AT1G52220": {
+    "symbol": "AT1G52220",
+    "name": "CURVATURE THYLAKOID protein"
+  },
+  "AT1G53090": {
+    "symbol": "SPA4",
+    "name": "SPA1-related 4"
+  },
+  "AT1G53320": {
+    "symbol": "TLP7",
+    "name": "tubby like protein 7"
+  },
+  "AT1G53910": {
+    "symbol": "RAP2.12",
+    "name": "uncharacterized protein"
+  },
+  "AT1G55670": {
+    "symbol": "PSAG",
+    "name": "photosystem I subunit G"
+  },
+  "AT1G56220": {
+    "symbol": "AT1G56220",
+    "name": "Dormancy/auxin associated family protein"
+  },
+  "AT1G57980": {
+    "symbol": "AT1G57980",
+    "name": "Nucleotide-sugar transporter family protein"
+  },
+  "AT1G57990": {
+    "symbol": "PUP18",
+    "name": "purine permease 18"
+  },
+  "AT1G59830": {
+    "symbol": "PP2A-1",
+    "name": "protein phosphatase 2A-2"
+  },
+  "AT1G59900": {
+    "symbol": "E1 ALPHA",
+    "name": "pyruvate dehydrogenase complex E1 alpha subunit"
+  },
+  "AT1G60590": {
+    "symbol": "AT1G60590",
+    "name": "Pectin lyase-like superfamily protein"
+  },
+  "AT1G62800": {
+    "symbol": "ASP4",
+    "name": "aspartate aminotransferase 4"
+  },
+  "AT1G64230": {
+    "symbol": "UBC28",
+    "name": "ubiquitin-conjugating enzyme 28"
+  },
+  "AT1G64500": {
+    "symbol": "AT1G64500",
+    "name": "Glutaredoxin family protein"
+  },
+  "AT1G64770": {
+    "symbol": "PnsB2",
+    "name": "NDH-dependent cyclic electron flow 1"
+  },
+  "AT1G64970": {
+    "symbol": "G-TMT",
+    "name": "gamma-tocopherol methyltransferase"
+  },
+  "AT1G65490": {
+    "symbol": "AT1G65490",
+    "name": "uncharacterized protein"
+  },
+  "AT1G65860": {
+    "symbol": "FMO GS-OX1",
+    "name": "flavin-monooxygenase glucosinolate S-oxygenase 1"
+  },
+  "AT1G66410": {
+    "symbol": "CAM4",
+    "name": "calmodulin 4"
+  },
+  "AT1G67740": {
+    "symbol": "PSBY",
+    "name": "photosystem II BY"
+  },
+  "AT1G68238": {
+    "symbol": "AT1G68238",
+    "name": "uncharacterized protein"
+  },
+  "AT1G68440": {
+    "symbol": "AT1G68440",
+    "name": "uncharacterized protein"
+  },
+  "AT1G71030": {
+    "symbol": "MYBL2",
+    "name": "MYB-like 2"
+  },
+  "AT1G71970": {
+    "symbol": "AT1G71970",
+    "name": "uncharacterized protein"
+  },
+  "AT1G72340": {
+    "symbol": "AT1G72340",
+    "name": "NagB/RpiA/CoA transferase-like superfamily protein"
+  },
+  "AT1G72416": {
+    "symbol": "AT1G72416",
+    "name": "Chaperone DnaJ-domain superfamily protein"
+  },
+  "AT1G73030": {
+    "symbol": "VPS46.2",
+    "name": "SNF7 family protein"
+  },
+  "AT1G75380": {
+    "symbol": "BBD1",
+    "name": "bifunctional nuclease in basal defense response 1"
+  },
+  "AT1G75540": {
+    "symbol": "BBX21",
+    "name": "salt tolerance homolog2"
+  },
+  "AT1G78230": {
+    "symbol": "AT1G78230",
+    "name": "Outer arm dynein light chain 1 protein"
+  },
+  "AT1G78370": {
+    "symbol": "GSTU20",
+    "name": "glutathione S-transferase TAU 20"
+  },
+  "AT1G79520": {
+    "symbol": "AT1G79520",
+    "name": "Cation efflux family protein"
+  },
+  "AT1G79700": {
+    "symbol": "WRI4",
+    "name": "Integrase-type DNA-binding superfamily protein"
+  },
+  "AT1G79920": {
+    "symbol": "Hsp70-15",
+    "name": "Heat shock protein 70 (Hsp 70) family protein"
+  },
+  "AT2G03310": {
+    "symbol": "AT2G03310",
+    "name": "uncharacterized protein"
+  },
+  "AT2G04700": {
+    "symbol": "AT2G04700",
+    "name": "ferredoxin thioredoxin reductase catalytic beta chain family protein"
+  },
+  "AT2G06925": {
+    "symbol": "PLA2-ALPHA",
+    "name": "Phospholipase A2 family protein"
+  },
+  "AT2G14080": {
+    "symbol": "AT2G14080",
+    "name": "Disease resistance protein (TIR-NBS-LRR class) family"
+  },
+  "AT2G14660": {
+    "symbol": "AT2G14660",
+    "name": "thymocyte nuclear-like protein"
+  },
+  "AT2G15020": {
+    "symbol": "AT2G15020",
+    "name": "uncharacterized protein"
+  },
+  "AT2G15570": {
+    "symbol": "ATHM3",
+    "name": "Thioredoxin superfamily protein"
+  },
+  "AT2G15620": {
+    "symbol": "NIR1",
+    "name": "nitrite reductase 1"
+  },
+  "AT2G17880": {
+    "symbol": "AT2G17880",
+    "name": "Chaperone DnaJ-domain superfamily protein"
+  },
+  "AT2G18230": {
+    "symbol": "PPa2",
+    "name": "pyrophosphorylase 2"
+  },
+  "AT2G18245": {
+    "symbol": "AT2G18245",
+    "name": "alpha/beta-Hydrolases superfamily protein"
+  },
+  "AT2G18700": {
+    "symbol": "TPS11",
+    "name": "trehalose phosphatase/synthase 11"
+  },
+  "AT2G19650": {
+    "symbol": "AT2G19650",
+    "name": "Cysteine/Histidine-rich C1 domain family protein"
+  },
+  "AT2G19860": {
+    "symbol": "HXK2",
+    "name": "hexokinase 2"
+  },
+  "AT2G20750": {
+    "symbol": "EXPB1",
+    "name": "expansin B1"
+  },
+  "AT2G21250": {
+    "symbol": "AT2G21250",
+    "name": "NAD(P)-linked oxidoreductase superfamily protein"
+  },
+  "AT2G21320": {
+    "symbol": "BBX18",
+    "name": "B-box zinc finger family protein"
+  },
+  "AT2G21330": {
+    "symbol": "FBA1",
+    "name": "fructose-bisphosphate aldolase 1"
+  },
+  "AT2G22360": {
+    "symbol": "AT2G22360",
+    "name": "DNAJ heat shock family protein"
+  },
+  "AT2G23010": {
+    "symbol": "SCPL9",
+    "name": "serine carboxypeptidase-like 9"
+  },
+  "AT2G23840": {
+    "symbol": "AT2G23840",
+    "name": "HNH endonuclease"
+  },
+  "AT2G24150": {
+    "symbol": "HHP3",
+    "name": "heptahelical protein 3"
+  },
+  "AT2G25950": {
+    "symbol": "AT2G25950",
+    "name": "PITH domain protein (DUF1000)"
+  },
+  "AT2G26900": {
+    "symbol": "BASS2",
+    "name": "Sodium Bile acid symporter family"
+  },
+  "AT2G27420": {
+    "symbol": "AT2G27420",
+    "name": "Cysteine proteinases superfamily protein"
+  },
+  "AT2G28105": {
+    "symbol": "AT2G28105",
+    "name": "replication factor-A carboxy-terminal domain protein"
+  },
+  "AT2G28720": {
+    "symbol": "AT2G28720",
+    "name": "Histone superfamily protein"
+  },
+  "AT2G29310": {
+    "symbol": "AT2G29310",
+    "name": "NAD(P)-binding Rossmann-fold superfamily protein"
+  },
+  "AT2G29650": {
+    "symbol": "PHT4;1",
+    "name": "phosphate transporter 4;1"
+  },
+  "AT2G30570": {
+    "symbol": "PSBW",
+    "name": "photosystem II reaction center W"
+  },
+  "AT2G31380": {
+    "symbol": "STH",
+    "name": "salt tolerance homologue"
+  },
+  "AT2G31790": {
+    "symbol": "AT2G31790",
+    "name": "UDP-Glycosyltransferase superfamily protein"
+  },
+  "AT2G32080": {
+    "symbol": "PUR ALPHA-1",
+    "name": "purin-rich alpha 1"
+  },
+  "AT2G32390": {
+    "symbol": "GLR3.5",
+    "name": "glutamate receptor 3.5"
+  },
+  "AT2G33500": {
+    "symbol": "BBX12",
+    "name": "B-box type zinc finger protein with CCT domain-containing protein"
+  },
+  "AT2G35660": {
+    "symbol": "CTF2A",
+    "name": "FAD/NAD(P)-binding oxidoreductase family protein"
+  },
+  "AT2G36050": {
+    "symbol": "OFP15",
+    "name": "ovate family protein 15"
+  },
+  "AT2G37180": {
+    "symbol": "RD28",
+    "name": "Aquaporin-like superfamily protein"
+  },
+  "AT2G37240": {
+    "symbol": "AT2G37240",
+    "name": "Thioredoxin superfamily protein"
+  },
+  "AT2G38120": {
+    "symbol": "AUX1",
+    "name": "Transmembrane amino acid transporter family protein"
+  },
+  "AT2G38210": {
+    "symbol": "PDX1L4",
+    "name": "putative PDX1-like protein 4"
+  },
+  "AT2G38610": {
+    "symbol": "AT2G38610",
+    "name": "RNA-binding KH domain-containing protein"
+  },
+  "AT2G38670": {
+    "symbol": "PECT1",
+    "name": "phosphorylethanolamine cytidylyltransferase 1"
+  },
+  "AT2G38700": {
+    "symbol": "MVD1",
+    "name": "mevalonate diphosphate decarboxylase 1"
+  },
+  "AT2G38820": {
+    "symbol": "AT2G38820",
+    "name": "DNA-directed RNA polymerase subunit beta-beta protein, putative (DUF506)"
+  },
+  "AT2G39250": {
+    "symbol": "SNZ",
+    "name": "Integrase-type DNA-binding superfamily protein"
+  },
+  "AT2G39730": {
+    "symbol": "RCA",
+    "name": "rubisco activase"
+  },
+  "AT2G40400": {
+    "symbol": "AT2G40400",
+    "name": "DUF399 family protein, putative (DUF399 and DUF3411)"
+  },
+  "AT2G40490": {
+    "symbol": "HEME2",
+    "name": "Uroporphyrinogen decarboxylase"
+  },
+  "AT2G41430": {
+    "symbol": "ERD15",
+    "name": "dehydration-induced protein (ERD15)"
+  },
+  "AT2G41820": {
+    "symbol": "AT2G41820",
+    "name": "Leucine-rich repeat protein kinase family protein"
+  },
+  "AT2G42220": {
+    "symbol": "AT2G42220",
+    "name": "Rhodanese/Cell cycle control phosphatase superfamily protein"
+  },
+  "AT2G43010": {
+    "symbol": "PIF4",
+    "name": "phytochrome interacting factor 4"
+  },
+  "AT2G44920": {
+    "symbol": "AT2G44920",
+    "name": "Tetratricopeptide repeat (TPR)-like superfamily protein"
+  },
+  "AT2G45740": {
+    "symbol": "PEX11D",
+    "name": "peroxin 11D"
+  },
+  "AT2G46830": {
+    "symbol": "CCA1",
+    "name": "circadian clock associated 1"
+  },
+  "AT2G47490": {
+    "symbol": "NDT1",
+    "name": "NAD+ transporter 1"
+  },
+  "AT2G47750": {
+    "symbol": "GH3.9",
+    "name": "putative indole-3-acetic acid-amido synthetase GH3.9"
+  },
+  "AT3G01120": {
+    "symbol": "MTO1",
+    "name": "Pyridoxal phosphate (PLP)-dependent transferases superfamily protein"
+  },
+  "AT3G01550": {
+    "symbol": "PPT2",
+    "name": "phosphoenolpyruvate (pep)/phosphate translocator 2"
+  },
+  "AT3G02570": {
+    "symbol": "MEE31",
+    "name": "Mannose-6-phosphate isomerase, type I"
+  },
+  "AT3G03780": {
+    "symbol": "MS2",
+    "name": "methionine synthase 2"
+  },
+  "AT3G04840": {
+    "symbol": "AT3G04840",
+    "name": "Ribosomal protein S3Ae"
+  },
+  "AT3G04910": {
+    "symbol": "WNK1",
+    "name": "with no lysine (K) kinase 1"
+  },
+  "AT3G05180": {
+    "symbol": "AT3G05180",
+    "name": "GDSL-like Lipase/Acylhydrolase superfamily protein"
+  },
+  "AT3G07310": {
+    "symbol": "AT3G07310",
+    "name": "phosphoserine aminotransferase, putative (DUF760)"
+  },
+  "AT3G07350": {
+    "symbol": "AT3G07350",
+    "name": "sulfate/thiosulfate import ATP-binding protein, putative (DUF506)"
+  },
+  "AT3G08730": {
+    "symbol": "PK1",
+    "name": "protein-serine kinase 1"
+  },
+  "AT3G08920": {
+    "symbol": "AT3G08920",
+    "name": "Rhodanese/Cell cycle control phosphatase superfamily protein"
+  },
+  "AT3G09550": {
+    "symbol": "AT3G09550",
+    "name": "Ankyrin repeat family protein"
+  },
+  "AT3G09600": {
+    "symbol": "RVE8",
+    "name": "Homeodomain-like superfamily protein"
+  },
+  "AT3G09840": {
+    "symbol": "CDC48",
+    "name": "cell division cycle 48"
+  },
+  "AT3G11800": {
+    "symbol": "AT3G11800",
+    "name": "Expp1 protein"
+  },
+  "AT3G11900": {
+    "symbol": "ANT1",
+    "name": "aromatic and neutral transporter 1"
+  },
+  "AT3G13222": {
+    "symbol": "GIP1",
+    "name": "GBF-interacting protein 1"
+  },
+  "AT3G13930": {
+    "symbol": "AT3G13930",
+    "name": "Dihydrolipoamide acetyltransferase, long form protein"
+  },
+  "AT3G14415": {
+    "symbol": "GOX2",
+    "name": "Aldolase-type TIM barrel family protein"
+  },
+  "AT3G14760": {
+    "symbol": "AT3G14760",
+    "name": "uncharacterized protein"
+  },
+  "AT3G14770": {
+    "symbol": "SWEET2",
+    "name": "Nodulin MtN3 family protein"
+  },
+  "AT3G15510": {
+    "symbol": "NAC2",
+    "name": "NAC domain containing protein 2"
+  },
+  "AT3G15790": {
+    "symbol": "MBD11",
+    "name": "methyl-CPG-binding domain 11"
+  },
+  "AT3G15840": {
+    "symbol": "PIFI",
+    "name": "post-illumination chlorophyll fluorescence increase"
+  },
+  "AT3G17510": {
+    "symbol": "CIPK1",
+    "name": "CBL-interacting protein kinase 1"
+  },
+  "AT3G17609": {
+    "symbol": "HYH",
+    "name": "HY5-homolog"
+  },
+  "AT3G17800": {
+    "symbol": "AT3G17800",
+    "name": "alanine-tRNA ligase, putative (DUF760)"
+  },
+  "AT3G18490": {
+    "symbol": "ASPG1",
+    "name": "Eukaryotic aspartyl protease family protein"
+  },
+  "AT3G18820": {
+    "symbol": "RAB7B",
+    "name": "RAB GTPase homolog G3F"
+  },
+  "AT3G19700": {
+    "symbol": "IKU2",
+    "name": "Leucine-rich repeat protein kinase family protein"
+  },
+  "AT3G19710": {
+    "symbol": "BCAT4",
+    "name": "branched-chain aminotransferase4"
+  },
+  "AT3G19930": {
+    "symbol": "STP4",
+    "name": "sugar transporter 4"
+  },
+  "AT3G23210": {
+    "symbol": "bHLH34",
+    "name": "basic helix-loop-helix (bHLH) DNA-binding superfamily protein"
+  },
+  "AT3G26280": {
+    "symbol": "CYP71B4",
+    "name": "cytochrome P450, family 71, subfamily B, polypeptide 4"
+  },
+  "AT3G26570": {
+    "symbol": "PHT2;1",
+    "name": "phosphate transporter 2;1"
+  },
+  "AT3G28860": {
+    "symbol": "ABCB19",
+    "name": "ATP binding cassette subfamily B19"
+  },
+  "AT3G29320": {
+    "symbol": "PHS1",
+    "name": "Glycosyl transferase, family 35"
+  },
+  "AT3G29590": {
+    "symbol": "AT5MAT",
+    "name": "HXXXD-type acyl-transferase family protein"
+  },
+  "AT3G46290": {
+    "symbol": "HERK1",
+    "name": "hercules receptor kinase 1"
+  },
+  "AT3G46450": {
+    "symbol": "AT3G46450",
+    "name": "SEC14 cytosolic factor family protein / phosphoglyceride transfer family protein"
+  },
+  "AT3G46970": {
+    "symbol": "PHS2",
+    "name": "alpha-glucan phosphorylase 2"
+  },
+  "AT3G47820": {
+    "symbol": "PUB39",
+    "name": "PLANT U-BOX 39"
+  },
+  "AT3G48100": {
+    "symbol": "RR5",
+    "name": "response regulator 5"
+  },
+  "AT3G50820": {
+    "symbol": "PSBO2",
+    "name": "photosystem II subunit O-2"
+  },
+  "AT3G51610": {
+    "symbol": "NPU",
+    "name": "ATP-dependent helicase/deoxyribonuclease subunit B"
+  },
+  "AT3G54390": {
+    "symbol": "AT3G54390",
+    "name": "sequence-specific DNA binding transcription factor"
+  },
+  "AT3G54830": {
+    "symbol": "AT3G54830",
+    "name": "Transmembrane amino acid transporter family protein"
+  },
+  "AT3G55040": {
+    "symbol": "GSTL2",
+    "name": "glutathione transferase lambda 2"
+  },
+  "AT3G56190": {
+    "symbol": "ALPHA-SNAP2",
+    "name": "alpha-soluble NSF attachment protein 2"
+  },
+  "AT3G56290": {
+    "symbol": "AT3G56290",
+    "name": "potassium transporter"
+  },
+  "AT3G56340": {
+    "symbol": "AT3G56340",
+    "name": "Ribosomal protein S26e family protein"
+  },
+  "AT3G56650": {
+    "symbol": "PPD6",
+    "name": "thylakoid lumenal protein (Mog1/PsbP/DUF1795-like photosystem II reaction center PsbP family protein)"
+  },
+  "AT3G57870": {
+    "symbol": "SCE1",
+    "name": "sumo conjugation enzyme 1"
+  },
+  "AT3G58610": {
+    "symbol": "AT3G58610",
+    "name": "ketol-acid reductoisomerase"
+  },
+  "AT3G58990": {
+    "symbol": "IPMI1",
+    "name": "isopropylmalate isomerase 1"
+  },
+  "AT3G59410": {
+    "symbol": "GCN2",
+    "name": "protein kinase family protein"
+  },
+  "AT3G60130": {
+    "symbol": "BGLU16",
+    "name": "beta glucosidase 16"
+  },
+  "AT3G60370": {
+    "symbol": "AT3G60370",
+    "name": "FKBP-like peptidyl-prolyl cis-trans isomerase family protein"
+  },
+  "AT3G61320": {
+    "symbol": "AT3G61320",
+    "name": "Bestrophin-like protein"
+  },
+  "AT3G61470": {
+    "symbol": "LHCA2",
+    "name": "photosystem I light harvesting complex protein"
+  },
+  "AT4G00430": {
+    "symbol": "PIP1;4",
+    "name": "plasma membrane intrinsic protein 1;4"
+  },
+  "AT4G00830": {
+    "symbol": "LIF2",
+    "name": "RNA-binding (RRM/RBD/RNP motifs) family protein"
+  },
+  "AT4G02350": {
+    "symbol": "SEC15B",
+    "name": "exocyst complex component sec15B"
+  },
+  "AT4G02770": {
+    "symbol": "PSAD-1",
+    "name": "photosystem I subunit D-1"
+  },
+  "AT4G03260": {
+    "symbol": "AT4G03260",
+    "name": "Outer arm dynein light chain 1 protein"
+  },
+  "AT4G04020": {
+    "symbol": "FIB",
+    "name": "fibrillin"
+  },
+  "AT4G08870": {
+    "symbol": "ARGAH2",
+    "name": "Arginase/deacetylase superfamily protein"
+  },
+  "AT4G09020": {
+    "symbol": "ISA3",
+    "name": "isoamylase 3"
+  },
+  "AT4G09640": {
+    "symbol": "AT4G09640",
+    "name": "magnesium transporter, putative (DUF803)"
+  },
+  "AT4G09810": {
+    "symbol": "AT4G09810",
+    "name": "Nucleotide-sugar transporter family protein"
+  },
+  "AT4G12060": {
+    "symbol": "AT4G12060",
+    "name": "Double Clp-N motif protein"
+  },
+  "AT4G12070": {
+    "symbol": "AT4G12070",
+    "name": "uncharacterized protein"
+  },
+  "AT4G12800": {
+    "symbol": "PSAL",
+    "name": "photosystem I subunit l"
+  },
+  "AT4G12900": {
+    "symbol": "AT4G12900",
+    "name": "Gamma interferon responsive lysosomal thiol (GILT) reductase family protein"
+  },
+  "AT4G13810": {
+    "symbol": "RLP47",
+    "name": "receptor like protein 47"
+  },
+  "AT4G16060": {
+    "symbol": "AT4G16060",
+    "name": "uncharacterized protein"
+  },
+  "AT4G16180": {
+    "symbol": "AT4G16180",
+    "name": "uncharacterized protein"
+  },
+  "AT4G16360": {
+    "symbol": "AT4G16360",
+    "name": ""
+  },
+  "AT4G16880": {
+    "symbol": "AT4G16880",
+    "name": "Leucine-rich repeat (LRR) family protein"
+  },
+  "AT4G16890": {
+    "symbol": "SNC1",
+    "name": "TIR-NBS-LRR class disease resistance protein"
+  },
+  "AT4G17090": {
+    "symbol": "CT-BMY",
+    "name": "chloroplast beta-amylase"
+  },
+  "AT4G17486": {
+    "symbol": "AT4G17486",
+    "name": "PPPDE putative thiol peptidase family protein"
+  },
+  "AT4G18440": {
+    "symbol": "AT4G18440",
+    "name": "L-Aspartase-like family protein"
+  },
+  "AT4G18710": {
+    "symbol": "BIN2",
+    "name": "Protein kinase superfamily protein"
+  },
+  "AT4G18730": {
+    "symbol": "RPL16B",
+    "name": "ribosomal protein L16B"
+  },
+  "AT4G19110": {
+    "symbol": "AT4G19110",
+    "name": "Protein kinase superfamily protein"
+  },
+  "AT4G19390": {
+    "symbol": "AT4G19390",
+    "name": "Uncharacterized protein family (UPF0114)"
+  },
+  "AT4G19450": {
+    "symbol": "AT4G19450",
+    "name": "Major facilitator superfamily protein"
+  },
+  "AT4G19860": {
+    "symbol": "AT4G19860",
+    "name": "alpha/beta-Hydrolases superfamily protein"
+  },
+  "AT4G20410": {
+    "symbol": "GSNAP",
+    "name": "gamma-soluble NSF attachment protein"
+  },
+  "AT4G21910": {
+    "symbol": "AT4G21910",
+    "name": "MATE efflux family protein"
+  },
+  "AT4G21926": {
+    "symbol": "AT4G21926",
+    "name": "uncharacterized protein"
+  },
+  "AT4G22570": {
+    "symbol": "APT3",
+    "name": "adenine phosphoribosyl transferase 3"
+  },
+  "AT4G23630": {
+    "symbol": "BTI1",
+    "name": "VIRB2-interacting protein 1"
+  },
+  "AT4G25050": {
+    "symbol": "ACP4",
+    "name": "acyl carrier protein 4"
+  },
+  "AT4G25170": {
+    "symbol": "AT4G25170",
+    "name": "Uncharacterized conserved protein (UCP012943)"
+  },
+  "AT4G25360": {
+    "symbol": "TBL18",
+    "name": "TRICHOME BIREFRINGENCE-LIKE 18"
+  },
+  "AT4G25660": {
+    "symbol": "AT4G25660",
+    "name": "PPPDE putative thiol peptidase family protein"
+  },
+  "AT4G25890": {
+    "symbol": "AT4G25890",
+    "name": "60S acidic ribosomal protein family"
+  },
+  "AT4G26130": {
+    "symbol": "AT4G26130",
+    "name": "cotton fiber protein"
+  },
+  "AT4G26530": {
+    "symbol": "FBA5",
+    "name": "Aldolase superfamily protein"
+  },
+  "AT4G26850": {
+    "symbol": "VTC2",
+    "name": "GDP-L-galactose phosphorylase 1"
+  },
+  "AT4G27030": {
+    "symbol": "FADA",
+    "name": "fatty acid desaturase A"
+  },
+  "AT4G27320": {
+    "symbol": "PHOS34",
+    "name": "Adenine nucleotide alpha hydrolases-like superfamily protein"
+  },
+  "AT4G27390": {
+    "symbol": "AT4G27390",
+    "name": "uncharacterized protein"
+  },
+  "AT4G27450": {
+    "symbol": "AT4G27450",
+    "name": "aluminum induced protein with YGL and LRDR motifs"
+  },
+  "AT4G27620": {
+    "symbol": "AT4G27620",
+    "name": "intracellular protein transporter"
+  },
+  "AT4G28660": {
+    "symbol": "PSB28",
+    "name": "photosystem II reaction center PSB28 protein"
+  },
+  "AT4G29040": {
+    "symbol": "RPT2a",
+    "name": "regulatory particle AAA-ATPase 2A"
+  },
+  "AT4G30550": {
+    "symbol": "GGP3",
+    "name": "Class I glutamine amidotransferase-like superfamily protein"
+  },
+  "AT4G31390": {
+    "symbol": "ACDO1",
+    "name": "Protein kinase superfamily protein"
+  },
+  "AT4G32280": {
+    "symbol": "IAA29",
+    "name": "indole-3-acetic acid inducible 29"
+  },
+  "AT4G32770": {
+    "symbol": "VTE1",
+    "name": "tocopherol cyclase, chloroplast / vitamin E deficient 1 (VTE1) / sucrose export defective 1 (SXD1)"
+  },
+  "AT4G33670": {
+    "symbol": "AT4G33670",
+    "name": "NAD(P)-linked oxidoreductase superfamily protein"
+  },
+  "AT4G33700": {
+    "symbol": "AT4G33700",
+    "name": "CBS domain protein (DUF21)"
+  },
+  "AT4G34740": {
+    "symbol": "ASE2",
+    "name": "GLN phosphoribosyl pyrophosphate amidotransferase 2"
+  },
+  "AT4G35000": {
+    "symbol": "APX3",
+    "name": "ascorbate peroxidase 3"
+  },
+  "AT4G35310": {
+    "symbol": "CPK5",
+    "name": "calmodulin-domain protein kinase 5"
+  },
+  "AT4G35450": {
+    "symbol": "AKR2",
+    "name": "ankyrin repeat-containing protein 2"
+  },
+  "AT4G35783": {
+    "symbol": "RTFL6",
+    "name": "ROTUNDIFOLIA like 6"
+  },
+  "AT4G35830": {
+    "symbol": "ACO1",
+    "name": "aconitase 1"
+  },
+  "AT4G36040": {
+    "symbol": "J11",
+    "name": "Chaperone DnaJ-domain superfamily protein"
+  },
+  "AT4G36360": {
+    "symbol": "BGAL3",
+    "name": "beta-galactosidase 3"
+  },
+  "AT4G37540": {
+    "symbol": "LBD39",
+    "name": "LOB domain-containing protein 39"
+  },
+  "AT4G37930": {
+    "symbol": "SHM1",
+    "name": "serine transhydroxymethyltransferase 1"
+  },
+  "AT4G38620": {
+    "symbol": "MYB4",
+    "name": "myb domain protein 4"
+  },
+  "AT4G38630": {
+    "symbol": "RPN10",
+    "name": "regulatory particle non-ATPase 10"
+  },
+  "AT4G38960": {
+    "symbol": "BBX19",
+    "name": "B-box type zinc finger family protein"
+  },
+  "AT4G39940": {
+    "symbol": "AKN2",
+    "name": "APS-kinase 2"
+  },
+  "AT5G01340": {
+    "symbol": "mSFC1",
+    "name": "Mitochondrial substrate carrier family protein"
+  },
+  "AT5G01530": {
+    "symbol": "LHCB4.1",
+    "name": "light harvesting complex photosystem II"
+  },
+  "AT5G02150": {
+    "symbol": "Fes1C",
+    "name": "Fes1C"
+  },
+  "AT5G02270": {
+    "symbol": "ABCI20",
+    "name": "non-intrinsic ABC protein 9"
+  },
+  "AT5G02810": {
+    "symbol": "PRR7",
+    "name": "pseudo-response regulator 7"
+  },
+  "AT5G06690": {
+    "symbol": "WCRKC1",
+    "name": "WCRKC thioredoxin 1"
+  },
+  "AT5G07350": {
+    "symbol": "Tudor1",
+    "name": "TUDOR-SN protein 1"
+  },
+  "AT5G07690": {
+    "symbol": "MYB29",
+    "name": "myb domain protein 29"
+  },
+  "AT5G12150": {
+    "symbol": "AT5G12150",
+    "name": "Rho GTPase activation protein (RhoGAP) with PH domain-containing protein"
+  },
+  "AT5G12470": {
+    "symbol": "AT5G12470",
+    "name": "UvrABC system C protein, putative (DUF3411)"
+  },
+  "AT5G13100": {
+    "symbol": "AT5G13100",
+    "name": "Gap junction beta-4 protein"
+  },
+  "AT5G14120": {
+    "symbol": "AT5G14120",
+    "name": "Major facilitator superfamily protein"
+  },
+  "AT5G14200": {
+    "symbol": "IMD1",
+    "name": "isopropylmalate dehydrogenase 1"
+  },
+  "AT5G14270": {
+    "symbol": "BET9",
+    "name": "bromodomain and extraterminal domain protein 9"
+  },
+  "AT5G14320": {
+    "symbol": "EMB3137",
+    "name": "Ribosomal protein S13/S18 family"
+  },
+  "AT5G14780": {
+    "symbol": "FDH",
+    "name": "formate dehydrogenase"
+  },
+  "AT5G15090": {
+    "symbol": "VDAC3",
+    "name": "voltage dependent anion channel 3"
+  },
+  "AT5G15850": {
+    "symbol": "COL1",
+    "name": "CONSTANS-like 1"
+  },
+  "AT5G16400": {
+    "symbol": "TRXF2",
+    "name": "thioredoxin F2"
+  },
+  "AT5G16410": {
+    "symbol": "AT5G16410",
+    "name": "HXXXD-type acyl-transferase family protein"
+  },
+  "AT5G16660": {
+    "symbol": "AT5G16660",
+    "name": "Low-density receptor-like protein"
+  },
+  "AT5G18050": {
+    "symbol": "SAUR22",
+    "name": "SAUR-like auxin-responsive protein family"
+  },
+  "AT5G18130": {
+    "symbol": "AT5G18130",
+    "name": "uncharacterized protein"
+  },
+  "AT5G19540": {
+    "symbol": "AT5G19540",
+    "name": "thermosome subunit gamma"
+  },
+  "AT5G20360": {
+    "symbol": "Phox3",
+    "name": "Octicosapeptide/Phox/Bem1p (PB1) domain-containing protein / tetratricopeptide repeat (TPR)-containing protein"
+  },
+  "AT5G23010": {
+    "symbol": "MAM1",
+    "name": "methylthioalkylmalate synthase 1"
+  },
+  "AT5G23730": {
+    "symbol": "RUP2",
+    "name": "Transducin/WD40 repeat-like superfamily protein"
+  },
+  "AT5G23860": {
+    "symbol": "TUB8",
+    "name": "tubulin beta 8"
+  },
+  "AT5G24420": {
+    "symbol": "PGL5",
+    "name": "6-phosphogluconolactonase 5"
+  },
+  "AT5G25220": {
+    "symbol": "KNAT3",
+    "name": "homeobox protein knotted-1-like 3"
+  },
+  "AT5G27280": {
+    "symbol": "AT5G27280",
+    "name": "Zim17-type zinc finger protein"
+  },
+  "AT5G35630": {
+    "symbol": "GS2",
+    "name": "glutamine synthetase 2"
+  },
+  "AT5G36890": {
+    "symbol": "BGLU42",
+    "name": "beta glucosidase 42"
+  },
+  "AT5G37310": {
+    "symbol": "AT5G37310",
+    "name": "Endomembrane protein 70 protein family"
+  },
+  "AT5G37680": {
+    "symbol": "ARLA1A",
+    "name": "ADP-ribosylation factor-like A1A"
+  },
+  "AT5G37780": {
+    "symbol": "CAM1",
+    "name": "calmodulin 1"
+  },
+  "AT5G39530": {
+    "symbol": "AT5G39530",
+    "name": "hypothetical protein (DUF1997)"
+  },
+  "AT5G40500": {
+    "symbol": "AT5G40500",
+    "name": "uncharacterized protein"
+  },
+  "AT5G42190": {
+    "symbol": "AT5G42190",
+    "name": "E3 ubiquitin ligase SCF complex subunit SKP1/ASK1 family protein"
+  },
+  "AT5G42250": {
+    "symbol": "AT5G42250",
+    "name": "Zinc-binding alcohol dehydrogenase family protein"
+  },
+  "AT5G42360": {
+    "symbol": "AT5G42360",
+    "name": "Galactose oxidase/kelch repeat superfamily protein"
+  },
+  "AT5G42820": {
+    "symbol": "U2AF35B",
+    "name": "Zinc finger C-x8-C-x5-C-x3-H type family protein"
+  },
+  "AT5G43440": {
+    "symbol": "AT5G43440",
+    "name": "2-oxoglutarate (2OG) and Fe(II)-dependent oxygenase superfamily protein"
+  },
+  "AT5G44670": {
+    "symbol": "GALS2",
+    "name": "glycosyltransferase family protein (DUF23)"
+  },
+  "AT5G47310": {
+    "symbol": "AT5G47310",
+    "name": "PPPDE putative thiol peptidase family protein"
+  },
+  "AT5G47560": {
+    "symbol": "TDT",
+    "name": "tonoplast dicarboxylate transporter"
+  },
+  "AT5G48900": {
+    "symbol": "AT5G48900",
+    "name": "Pectin lyase-like superfamily protein"
+  },
+  "AT5G50950": {
+    "symbol": "FUM2",
+    "name": "FUMARASE 2"
+  },
+  "AT5G51820": {
+    "symbol": "PGM",
+    "name": "phosphoglucomutase"
+  },
+  "AT5G52450": {
+    "symbol": "AT5G52450",
+    "name": "MATE efflux family protein"
+  },
+  "AT5G52570": {
+    "symbol": "BETA-OHASE 2",
+    "name": "beta-carotene hydroxylase 2"
+  },
+  "AT5G53760": {
+    "symbol": "MLO11",
+    "name": "Seven transmembrane MLO family protein"
+  },
+  "AT5G54110": {
+    "symbol": "MAMI",
+    "name": "membrane-associated mannitol-induced"
+  },
+  "AT5G54510": {
+    "symbol": "DFL1",
+    "name": "Auxin-responsive GH3 family protein"
+  },
+  "AT5G54540": {
+    "symbol": "AT5G54540",
+    "name": "Uncharacterized conserved protein (UCP012943)"
+  },
+  "AT5G54930": {
+    "symbol": "AT5G54930",
+    "name": "AT hook motif-containing protein"
+  },
+  "AT5G55070": {
+    "symbol": "AT5G55070",
+    "name": "Dihydrolipoamide succinyltransferase"
+  },
+  "AT5G56100": {
+    "symbol": "AT5G56100",
+    "name": "glycine-rich protein / oleosin"
+  },
+  "AT5G57030": {
+    "symbol": "LUT2",
+    "name": "Lycopene beta/epsilon cyclase protein"
+  },
+  "AT5G57630": {
+    "symbol": "CIPK21",
+    "name": "CBL-interacting protein kinase 21"
+  },
+  "AT5G57660": {
+    "symbol": "COL5",
+    "name": "CONSTANS-like 5"
+  },
+  "AT5G58490": {
+    "symbol": "AT5G58490",
+    "name": "NAD(P)-binding Rossmann-fold superfamily protein"
+  },
+  "AT5G58870": {
+    "symbol": "ftsh9",
+    "name": "FTSH protease 9"
+  },
+  "AT5G58960": {
+    "symbol": "GIL1",
+    "name": "glucose-6-phosphate isomerase, putative (DUF641)"
+  },
+  "AT5G59480": {
+    "symbol": "AT5G59480",
+    "name": "Haloacid dehalogenase-like hydrolase (HAD) superfamily protein"
+  },
+  "AT5G62280": {
+    "symbol": "AT5G62280",
+    "name": "DUF1442 family protein (DUF1442)"
+  },
+  "AT5G62430": {
+    "symbol": "CDF1",
+    "name": "cycling DOF factor 1"
+  },
+  "AT5G64840": {
+    "symbol": "ABCF5",
+    "name": "general control non-repressible 5"
+  },
+  "AT5G64860": {
+    "symbol": "DPE1",
+    "name": "disproportionating enzyme"
+  },
+  "AT5G64940": {
+    "symbol": "ATH13",
+    "name": "ABC2 homolog 13"
+  },
+  "AT5G65720": {
+    "symbol": "NFS1",
+    "name": "nitrogen fixation S (NIFS)-like 1"
+  },
+  "AT5G65910": {
+    "symbol": "AT5G65910",
+    "name": "BSD domain-containing protein"
+  },
+  "AT5G66570": {
+    "symbol": "PSBO1",
+    "name": "PS II oxygen-evolving complex 1"
+  },
+  "AT5G66740": {
+    "symbol": "AT5G66740",
+    "name": "spindle assembly abnormal protein (DUF620)"
+  },
+  "AT5G66920": {
+    "symbol": "sks17",
+    "name": "SKU5 similar 17"
+  }
+}

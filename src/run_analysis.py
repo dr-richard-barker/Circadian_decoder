@@ -29,8 +29,10 @@ from statistical_analysis import per_study_analysis, meta_analysis, circular_mea
 from generate_figures import (
     fig1_study_overview, fig2_chronogauge_validation, fig3_phase_shift_polar,
     fig4_forest_plot, fig5_stratified_analysis, fig6_circadian_fingerprint,
+    fig7_xai_reporter_oscillations,
     figS1_pca_umap, figS2_core_clock_genes, figS3_phase_by_hardware,
-    figS4_phase_by_light_regime, figS5_fork_comparison, figS6_model_uncertainty
+    figS4_phase_by_light_regime, figS5_fork_comparison, figS6_model_uncertainty,
+    figS9_xai_feature_attribution
 )
 from generate_tables import (
     table1_dataset_characteristics, table2_per_study_results,
@@ -400,6 +402,20 @@ def main():
     # Clock gene heatmap
     if len(clock_expr_df) > 0:
         figS2_core_clock_genes(clock_expr_df, metadata, FIGURES_DIR)
+
+    # XAI Figure 7 & Supplementary Figure S9 (if XAI caches exist)
+    osc_path = os.path.join(DATA_OUT_DIR, 'xai_reporter_oscillations.csv')
+    pts_path = os.path.join(DATA_OUT_DIR, 'xai_reporter_training_points.csv')
+    fe_path = os.path.join(DATA_OUT_DIR, 'xai_flight_reporter_expression.csv')
+    genes_path = os.path.join(DATA_OUT_DIR, 'xai_reporter_genes.csv')
+    cf_path = os.path.join(DATA_OUT_DIR, 'xai_counterfactual_attribution.csv')
+    if all(os.path.exists(p) for p in [osc_path, pts_path, fe_path, genes_path, cf_path]):
+        fig7_xai_reporter_oscillations(
+            pd.read_csv(osc_path), pd.read_csv(pts_path), pd.read_csv(fe_path), FIGURES_DIR
+        )
+        figS9_xai_feature_attribution(
+            pd.read_csv(genes_path), pd.read_csv(cf_path), pd.read_csv(fe_path), FIGURES_DIR
+        )
 
     # Step 6: Generate tables
     print("\n" + "=" * 70)

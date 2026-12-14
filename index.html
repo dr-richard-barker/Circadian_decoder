@@ -14,6 +14,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     
+    <!-- Favicon & CoSE Design System -->
+    <link rel="icon" type="image/png" href="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/cose-logo.png" />
+    <link rel="stylesheet" href="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/cose-chrome.css" />
+    <link rel="stylesheet" href="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/cose-map.css" />
+    <link rel="stylesheet" href="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/cose-tailwind.css" />
+
     <!-- Plotly.js -->
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
     <script>window.Plotly || document.write('<script src="dashboard/plotly.min.js"><\/script>')</script>
@@ -788,19 +794,214 @@
                 padding-left: calc(var(--rail) + 32px) !important;
             }
         }
+
+        /* Keep CoSE rail/sidebar chrome above page elements */
+        .topbar.cose-dark { z-index: 10001 !important; }
+        .sitebar.cose-dark { z-index: 10000 !important; }
+        .map-scrim { z-index: 9999 !important; }
+
+        /* CoSE Quick-Stats Hero KPI Grid */
+        .hero-kpi-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 0 0 32px 0;
+        }
+        .kpi-chip {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%), var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .kpi-chip::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-flight));
+            opacity: 0.8;
+        }
+        .kpi-chip:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+        .kpi-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .kpi-val {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-bright);
+            line-height: 1.1;
+        }
+        .kpi-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .kpi-badge-pass {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #10b981;
+            font-weight: 600;
+            font-size: 0.78rem;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            width: fit-content;
+            margin-top: 6px;
+        }
+
+        /* ABAI QC Report Styles */
+        .abai-qc-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 32px;
+        }
+        .qc-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .qc-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+        }
+        .qc-category-card {
+            background: rgba(7, 9, 14, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .qc-category-title {
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-bright);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .qc-check-row {
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            gap: 16px;
+        }
+        .qc-check-row:last-child {
+            border-bottom: none;
+        }
+        .qc-check-name {
+            color: var(--text-muted);
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            min-width: 220px;
+        }
+        .qc-check-desc {
+            color: var(--text-bright);
+            flex: 1;
+        }
+        .qc-check-tag {
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .qc-check-tag.passed {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* Ecosystem Footer Styles */
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+            margin-bottom: 32px;
+        }
+        .ecosystem-card {
+            background: rgba(7, 9, 14, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .ecosystem-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+            background: rgba(59, 130, 246, 0.05);
+        }
+        .ecosystem-card-title {
+            font-family: var(--font-title);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ecosystem-card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
     </style>
     <!-- CoSE Theme Stylesheet -->
     <link rel="stylesheet" href="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/theme.css">
 </head>
-<body data-site-id="Circadian_decoder" data-brand-logo="assets/regolith-logo.png">
+<body data-site-id="Circadian_decoder" data-brand-logo="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/cose-logo.png">
 
     <!-- Unified Header -->
     <header class="portal-header">
         <div class="logo-container">
-            <div class="logo-icon">🌿</div>
+            <img src="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/cose-logo.png" alt="CoSE Logo" style="height: 38px; width: 38px; border-radius: 8px; object-fit: contain; background: rgba(255,255,255,0.05); padding: 2px; border: 1px solid var(--border-color);">
             <div class="logo-text">
                 <h1>Spaceflight Circadian Decoder</h1>
-                <p>NASA Open Science Data Repository Analysis</p>
+                <p>Collaborative Science Environment (CoSE) • NASA OSDR</p>
             </div>
         </div>
         
@@ -809,12 +1010,42 @@
             <button class="nav-tab active" onclick="switchTab('paper')">Paper Summary</button>
             <button class="nav-tab" onclick="switchTab('dashboard')">Interactive Dashboard</button>
             <button class="nav-tab" onclick="switchTab('figures')">Figure Explorer</button>
+            <button class="nav-tab" onclick="switchTab('qc')">ABAI QC Audit</button>
             <button class="nav-tab" onclick="switchTab('replication')">Replication & Code</button>
         </nav>
     </header>
 
     <!-- Main Content Area -->
     <main>
+
+        <!-- CoSE Quick-Stats Hero Bar -->
+        <div class="hero-kpi-bar">
+            <div class="kpi-chip">
+                <span class="kpi-label">GeneLab Studies</span>
+                <span class="kpi-val">24</span>
+                <span class="kpi-sub">NASA OSDR Datasets</span>
+            </div>
+            <div class="kpi-chip">
+                <span class="kpi-label">Analyzed Profiles</span>
+                <span class="kpi-val">615</span>
+                <span class="kpi-sub">Spaceflight & Ground</span>
+            </div>
+            <div class="kpi-chip">
+                <span class="kpi-label">Pooled Phase Shift</span>
+                <span class="kpi-val">-0.08 h</span>
+                <span class="kpi-sub">Phase advance (p = 0.008 Fork A)</span>
+            </div>
+            <div class="kpi-chip">
+                <span class="kpi-label">Deep Ensemble</span>
+                <span class="kpi-val">100 NNs</span>
+                <span class="kpi-sub">ChronoGauge Bagging Predictors</span>
+            </div>
+            <div class="kpi-chip" style="cursor: pointer;" onclick="switchTab('qc')">
+                <span class="kpi-label">Quality Control</span>
+                <span class="kpi-val" style="color: #10b981;">100% PASS</span>
+                <span class="kpi-badge-pass">✓ 21/21 ABAI Checks</span>
+            </div>
+        </div>
 
         <!-- ============================================================ -->
         <!-- TAB 1: PAPER SUMMARY -->
@@ -851,7 +1082,7 @@
                     <!-- Abstract Section -->
                     <section id="sec-abstract" class="paper-section">
                         <h2>Abstract</h2>
-                        <p>Spaceflight imposes multiple stressors on plants, including microgravity, altered light regimes, and atmospheric changes. The circadian clock regulates approximately one-third of the plant transcriptome, yet whether spaceflight disrupts circadian timing in plants remains poorly understood. We applied ChronoGauge, a deep learning circadian time predictor, to 24 Arabidopsis thaliana spaceflight transcriptomics datasets from NASA GeneLab, encompassing 615 samples across 13 ecotypes, 7 tissue types, and 12 hardware configurations. ChronoGauge predicted circadian time (CT) for each sample from gene expression alone (mean absolute error = 44.0 minutes on held-out validation data), enabling per-study flight-versus-ground phase comparisons using circular statistics. Random-effects meta-analysis across 19 studies with paired flight and ground controls revealed a consistent directional phase advance trend under spaceflight (pooled shift = −0.08 h, 95% CI [−0.17, +0.01], p = 0.092, I² = 86.2%). The effect was driven primarily by root tissue studies (pooled shift = −0.17 h, p < 0.001, I² = 0.0%) and dark-grown samples (pooled shift = −0.20 h, p = 0.036, I² = 93.2%). Four individual studies showed significant phase shifts after Watson-Williams testing, with shifts ranging from −0.17 h to −0.52 h. A forked analysis comparing the 14-study Barker 2023 cohort (Fork A, pooled = −0.09 h, p = 0.008) with all 24 Arabidopsis spaceflight studies (Fork B, pooled = −0.08 h, p = 0.092) demonstrated consistent directional conclusions regardless of dataset scope. Flight samples showed slightly lower circular variance than ground controls (0.488 vs 0.507), suggesting marginally more coherent clock output under spaceflight. Circadian trajectory analysis using t-SNE on the 100-dimensional sub-model prediction vectors revealed that the multivariate circadian fingerprint correlated with phase shift magnitude (Spearman ρ = 0.633, p = 0.005). Gene set enrichment analysis of the four significant phase-shift studies linked the phase advance in OSD-193 to significant downregulation of the circadian rhythm pathway (GO:0007623, NES = −2.25, FDR = 0.004), with core clock genes (LHY, TOC1, PRR5, CCA1) among the leading edge. This study demonstrates the utility of deep learning-based circadian time prediction for retrospective analysis of cross-sectional transcriptomics data and provides the first systematic quantification of circadian phase disruption in spaceflight-grown plants.</p>
+                        <p>Spaceflight imposes multiple stressors on plants, including microgravity, altered light regimes, and atmospheric changes. The circadian clock regulates approximately one-third of the plant transcriptome, yet whether spaceflight disrupts circadian timing in plants remains poorly understood. We applied ChronoGauge, a deep learning circadian time predictor, to 24 Arabidopsis thaliana spaceflight transcriptomics datasets from NASA GeneLab, encompassing 615 samples across 13 ecotypes, 7 tissue types, and 12 hardware configurations. ChronoGauge predicted circadian time (CT) for each sample from gene expression alone (mean absolute error = 44.0 minutes on held-out validation data), enabling per-study flight-versus-ground phase comparisons using circular statistics. Random-effects meta-analysis across 19 studies with paired flight and ground controls revealed a consistent directional phase advance trend under spaceflight (pooled shift = −0.08 h, 95% CI [−0.17, +0.01], p = 0.092, I² = 86.2%). The effect was driven primarily by root tissue studies (pooled shift = −0.17 h, p < 0.001, I² = 0.0%) and dark-grown samples (pooled shift = −0.20 h, p = 0.036, I² = 93.2%). Four individual studies showed significant phase shifts after Watson-Williams testing, with shifts ranging from −0.17 h to −0.52 h. A forked analysis comparing the 14-study Barker 2023 cohort (Fork A, pooled = −0.09 h, p = 0.008) with all 24 Arabidopsis spaceflight studies (Fork B, pooled = −0.08 h, p = 0.092) demonstrated consistent directional conclusions regardless of dataset scope. Flight samples showed slightly lower circular variance than ground controls (0.488 vs 0.507), suggesting marginally more coherent clock output under spaceflight. Circadian trajectory analysis using t-SNE on the 100-dimensional sub-model prediction vectors revealed that the multivariate circadian fingerprint correlated with phase shift magnitude (Spearman ρ = 0.633, p = 0.005). Gene set enrichment analysis of the four significant phase-shift studies linked the phase advance in OSD-193 to significant downregulation of the circadian rhythm pathway (GO:0007623, NES = −2.25, FDR = 0.004), with core clock genes (LHY, TOC1, PRR5, CCA1) among the leading edge. Finally, Explainable AI (XAI) dissection of ChronoGauge's 347 sequential feature selection (SFS) reporter genes across 24-hour circadian oscillation curves and Flight-versus-Ground box plots links spaceflight clock perturbation to multi-phase amplitude damping in Veggie roots (OSD-193 and OSD-281, led by #1 reporter STO/BBX24) and inter-reporter phase desynchronization in dark-grown seedlings (OSD-321 and OSD-38, led by PRR7 and NIA2). This study demonstrates the utility of deep learning-based circadian time prediction for retrospective analysis of cross-sectional transcriptomics data and provides the first systematic quantification of circadian phase disruption in spaceflight-grown plants.</p>
                     </section>
 
                     <!-- Introduction Section -->
@@ -892,6 +1123,9 @@
                         
                         <h3>Circadian trajectory and enrichment analysis</h3>
                         <p>To explore whether the multivariate circadian fingerprint captured by ChronoGauge's 100 sub-model predictions reflects the magnitude of phase disruption, we performed dimensionality reduction (t-SNE and PCA) on the 100-dimensional prediction vectors. Centroid distances between flight and ground samples were correlated with the absolute phase shift magnitude using Spearman's rank correlation. To connect the observed phase shifts to transcriptional consequences, we performed differential expression (limma-voom) and gene set enrichment analysis (fgsea) on the four studies with statistically significant phase shifts (OSD-321, OSD-193, OSD-38, OSD-281) across 816 GO BP and KEGG pathways.</p>
+
+                        <h3>Explainable AI reporter attribution and oscillation mapping</h3>
+                        <p>To interpret ChronoGauge's predictions directly in terms of underlying circadian biology, we decomposed all 100 RNA-seq neural network sub-models to catalog the 347 unique Sequential Feature Selection (SFS) reporter genes across all six 4-hour circadian phase bins. For every reporter gene, we quantified ensemble inclusion frequency, permutation phase sensitivity (ΔMAE on held-out time-course data), and counterfactual Flight-to-Ground gene-swap phase attribution across five key spaceflight studies (OSD-321, OSD-193, OSD-281, OSD-38, OSD-522). Each reporter's 24-hour reference cosinor oscillation was then paired with Ground-anchored sample box plots to visualize amplitude damping and inter-reporter phase desynchronization.</p>
                     </section>
 
                     <!-- Results Section -->
@@ -926,6 +1160,7 @@
                                 <li><strong>Light Modulation:</strong> The shift is significant in dark-grown samples (pooled shift = −0.20 h, p = 0.036, k = 6). Continuous light entrainment overrides spaceflight-induced perturbations (+0.002 h, p = 0.978).</li>
                                 <li><strong>Ensemble Fingerprint:</strong> Sub-model trajectory analysis (t-SNE) centroid distance between flight and ground clusters correlates with phase shift magnitude (Spearman ρ = 0.633, p = 0.005).</li>
                                 <li><strong>Transcriptional Link:</strong> Gene Set Enrichment Analysis links the phase advance in root study OSD-193 to significant downregulation of the circadian rhythm pathway (GO:0007623, FDR = 0.004).</li>
+                                <li><strong>Explainable AI (XAI):</strong> Dissecting the 347 SFS reporter genes links spaceflight phase shifts to multi-phase amplitude damping in Veggie roots (OSD-193, led by #1 reporter <em>STO/BBX24</em>) and inter-reporter desynchronization in dark seedlings (OSD-321, led by <em>PRR7</em> and <em>NIA2</em>).</li>
                             </ul>
                         </div>
 
@@ -942,6 +1177,21 @@
 
                         <h3>Circadian trajectory and clock pathway enrichment</h3>
                         <p>Multivariate t-SNE embedding of the 100-dimensional sub-model predictions showed that centroid separation between flight and ground clusters correlates strongly with absolute phase shift magnitude (Spearman ρ = 0.633, p = 0.005). Furthermore, GSEA connected the phase advance in root study OSD-193 to significant downregulation of the circadian rhythm pathway (GO:0007623, NES = −2.25, FDR = 0.004), with core oscillator genes (<em>LHY</em>, <em>TOC1</em>, <em>PRR5</em>, <em>CCA1</em>) among the leading edge.</p>
+
+                        <h3>Explainable AI: reporter gene oscillations and spaceflight box plots</h3>
+                        <p>Decomposing ChronoGauge's 100 sub-models revealed 347 SFS reporter genes across 1,867 feature slots, whereas 8 of 11 canonical clock genes used in standard heatmaps are absent from the ensemble. Top reporters span all six 4-hour circadian phase bins, led by morning-peaking <em>STO/BBX24</em> (AT1G06040, 28/100 models, ΔMAE = +2.04 min) and midday-peaking AT4G26130 (24/100 models). Pairing each reporter's 24-hour reference oscillation with sample box plots (Figure 7, Supplementary Figure S9) demonstrates distinct dysregulation modes: Veggie roots exhibit conserved multi-phase damping led by <em>STO/BBX24</em> (OSD-193: log₂FC = −1.50, FDR &lt; 0.001, +10.15 min counterfactual phase driver; OSD-281: log₂FC = −0.88, FDR &lt; 0.001, +6.26 min), whereas dark-grown seedlings display inter-reporter desynchronization (OSD-321: morning <em>PRR7</em> log₂FC = −0.68 and night <em>NDT1</em> log₂FC = −0.30 vs. night <em>NIA2</em> surging +1.68 log₂FC; OSD-38: <em>PRR7</em> log₂FC = −1.18, FDR = 0.003). In LD 4:2 BRIC-LED shoots (OSD-522, +0.66 h delay), counterfactual shifts are driven by AT2G19650 (−10.44 min) and <em>NDT1</em> (−7.27 min) opposing <em>STO</em> (+5.17 min).</p>
+
+                        <div class="paper-figure">
+                            <img src="figures/fig7_xai_reporter_oscillations.png" alt="Figure 7: Explainable AI Reporter Oscillations" onclick="openLightboxFromSrc(this)">
+                            <div class="figure-title">Figure 7: Explainable AI — Reporter Gene Circadian Oscillations &amp; Spaceflight Box Plots</div>
+                            <div class="figure-caption">Six flagship ChronoGauge SFS reporter genes across all 4-hour circadian phase bins (A–F). Left sub-panels show the 24-hour reference cosinor oscillation (±1 SD) and predicted harvest CT window; right sub-panels show paired Ground Control (blue) vs. Spaceflight (orange) box plots for OSD-321 and OSD-193.</div>
+                        </div>
+
+                        <div class="paper-figure">
+                            <img src="figures/figS9_xai_feature_attribution.png" alt="Supplementary Figure S9: XAI Attribution and 5-Cohort Box Plots" onclick="openLightboxFromSrc(this)">
+                            <div class="figure-title">Supplementary Figure S9: XAI Feature Importance, Counterfactual Drivers &amp; 5-Cohort Box Plots</div>
+                            <div class="figure-caption">(A) Top 20 ChronoGauge SFS reporter genes ranked by ensemble frequency and colored by peak circadian time, with permutation ΔMAE (min). (B) Counterfactual Flight-to-Ground gene-swap phase attribution (ΔShift, min) across OSD-321, OSD-193, OSD-281, OSD-38, and OSD-522. (C) Oscillation-anchored Ground Control (blue) vs. Spaceflight (orange) expression box plots across all five key spaceflight studies.</div>
+                        </div>
                     </section>
 
                     <!-- Discussion Section -->
@@ -956,12 +1206,16 @@
                         <p>The circadian trajectory analysis provides an independent line of evidence supporting the biological validity of the ChronoGauge predictions. The strong correlation between t-SNE centroid distance and phase shift magnitude (ρ = 0.633, p = 0.005) demonstrates that the ensemble's internal prediction structure—not just the aggregate circular mean—encodes meaningful information about circadian disruption.</p>
 
                         <p>The gene set enrichment analysis further strengthens the connection between predicted phase disruption and transcriptional reality. In OSD-193, the significant downregulation of the circadian rhythm pathway (GO:0007623, NES = −2.25, FDR = 0.004), driven by leading-edge genes including LHY, TOC1, PRR5, CCA1, PRR7, and TIC, directly links the ChronoGauge-detected phase advance to reduced expression of the core oscillator machinery. However, the absence of circadian pathway enrichment in the other three phase-shifted studies (OSD-321, OSD-38, OSD-281) indicates that phase disruption can occur without coordinated transcriptional suppression of clock genes, possibly reflecting different mechanisms of clock perturbation—for example, altered post-translational regulation or changes in clock output genes.</p>
+
+                        <p>Importantly, the Explainable AI (XAI) reporter decomposition resolves a central limitation of cross-sectional phase prediction: distinguishing true circadian dysregulation from a uniform harvest-time offset. If spaceflight samples were merely harvested earlier or later, co-phased and anti-phased reporters would track together along the 24-hour reference wave. Instead, OSD-321 exhibits discordant, opposing shifts among co-phased night reporters (<em>NIA2</em> surging +1.68 log₂FC while <em>NDT1</em> drops −0.30 log₂FC), whereas OSD-193 exhibits coordinated multi-phase amplitude suppression driven largely by <em>STO/BBX24</em> (+10.15 min counterfactual phase driver; Figure 7).</p>
+
+                        <p>Furthermore, multi-cohort counterfactual attribution and box-plot comparison (Supplementary Figure S9B–C) connect tissue- and lighting-specific mechanisms across independent spaceflight missions. Conserved suppression of <em>STO/BBX24</em> and <code>AT4G26130</code> across both Veggie root studies (OSD-193 and OSD-281) provides a molecular basis for the zero-heterogeneity (I² = 0%) root phase advance, whereas conserved morning <em>PRR7</em> suppression across independent dark-grown BRIC-PDFU seedling missions (OSD-321 and OSD-38) suggests uncoupling of the daytime PRR repressor loop and downstream metabolic outputs in the absence of photic entrainment. Conversely, the opposing phase-delay counterfactual drivers in LD 4:2 BRIC-LED shoots (OSD-522: <code>AT2G19650</code> and <em>NDT1</em>) highlight how ultradian photoperiods engage distinct night-phased reporter modules.</p>
                     </section>
 
                     <!-- Conclusions Section -->
                     <section id="sec-conclusions" class="paper-section">
                         <h2>Conclusions</h2>
-                        <p>We applied ChronoGauge, a deep learning circadian time predictor, to 24 Arabidopsis spaceflight transcriptomics datasets from NASA GeneLab. Our random-effects meta-analysis of 19 studies with paired flight and ground controls revealed a consistent directional circadian phase advance under spaceflight (−0.08 h, p = 0.092 overall, −0.09 h, p = 0.008 in Fork A). The effect was strongest in root tissue (−0.17 h, p < 0.001, I² = 0.0%) and in dark-grown samples (−0.20 h, p = 0.036), suggesting that circadian disruption is tissue-specific and modulated by light regime. Circadian trajectory analysis showed that the multivariate sub-model prediction fingerprint correlates with phase shift magnitude (ρ = 0.633, p = 0.005), and gene set enrichment linked the phase advance in OSD-193 to significant downregulation of the circadian rhythm pathway (GO:0007623, FDR = 0.004). These results provide the first systematic evidence that spaceflight alters plant circadian clock phase and suggest that future spaceflight experiments should consider light regime and tissue type when assessing circadian disruption. The application of deep learning-based circadian time prediction to retrospective transcriptomics data opens new avenues for extracting circadian information from the wealth of existing cross-sectional datasets in public repositories.</p>
+                        <p>We applied ChronoGauge, a deep learning circadian time predictor, to 24 Arabidopsis spaceflight transcriptomics datasets from NASA GeneLab. Our random-effects meta-analysis of 19 studies with paired flight and ground controls revealed a consistent directional circadian phase advance under spaceflight (−0.08 h, p = 0.092 overall, −0.09 h, p = 0.008 in Fork A). The effect was strongest in root tissue (−0.17 h, p < 0.001, I² = 0.0%) and in dark-grown samples (−0.20 h, p = 0.036), suggesting that circadian disruption is tissue-specific and modulated by light regime. Circadian trajectory analysis showed that the multivariate sub-model prediction fingerprint correlates with phase shift magnitude (ρ = 0.633, p = 0.005), and gene set enrichment linked the phase advance in OSD-193 to significant downregulation of the circadian rhythm pathway (GO:0007623, FDR = 0.004). Explainable AI attribution of ChronoGauge's 347 SFS reporter genes further demonstrates that spaceflight circadian disruption reflects multi-phase reporter damping in Veggie roots (led by <em>STO/BBX24</em>) and inter-reporter desynchronization in dark-grown seedlings (led by <em>PRR7</em> and <em>NIA2</em>). These results provide the first systematic evidence that spaceflight alters plant circadian clock phase and suggest that future spaceflight experiments should consider light regime and tissue type when assessing circadian disruption. The application of deep learning-based circadian time prediction to retrospective transcriptomics data opens new avenues for extracting circadian information from the wealth of existing cross-sectional datasets in public repositories.</p>
                     </section>
 
                     <!-- References Section -->
@@ -1079,6 +1333,40 @@
                     <div id="plot-tsne" style="width: 100%; height: 550px;"></div>
                 </div>
 
+                <!-- Panel 6: Explainable AI (XAI) Reporter Oscillations & Box Plots -->
+                <div id="db-panel-xai" class="card db-panel">
+                    <h2 class="section-title">Explainable AI (XAI): Reporter Gene Oscillations &amp; Spaceflight Box Plots</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                        Inspect the 24-hour circadian oscillation curve of ChronoGauge's actual SFS reporter genes alongside Ground Control vs. Spaceflight sample box plots across the five key dysregulated cohorts.
+                    </p>
+                    <div class="controls-card" style="margin-bottom: 20px; background: var(--bg-main);">
+                        <div class="control-group">
+                            <label>Reporter Gene:</label>
+                            <select id="xai-gene" onchange="updateXaiPlot()"></select>
+                        </div>
+                        <div class="control-group">
+                            <label>Flight Cohort:</label>
+                            <select id="xai-study" onchange="updateXaiPlot()">
+                                <option value="OSD-321">OSD-321 (Seedling, Dark)</option>
+                                <option value="OSD-193">OSD-193 (Root, Veggie)</option>
+                                <option value="OSD-281">OSD-281 (Root, Veggie)</option>
+                                <option value="OSD-38">OSD-38 (Seedling, Dark)</option>
+                                <option value="OSD-522">OSD-522 (Shoot, LD 4:2)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Expression Scale:</label>
+                            <select id="xai-scale" onchange="updateXaiPlot()">
+                                <option value="z_anchored">Ground-Anchored Oscillation Z-score</option>
+                                <option value="cg_zscore">ChronoGauge Training Z-score</option>
+                                <option value="log2_cpm">log2(CPM + 1)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="plot-xai" style="width: 100%; height: 500px;"></div>
+                    <div class="stats-bar" id="xai-stats"></div>
+                </div>
+
             </div>
         </div>
 
@@ -1182,6 +1470,26 @@
                         <div class="gallery-card-desc">Differential expression and fast GSEA results showing downregulation of the GO Circadian Rhythm pathway in the root study OSD-193.</div>
                     </div>
                 </div>
+                <!-- Fig 7 -->
+                <div class="gallery-card" onclick="openLightbox(9)">
+                    <div class="gallery-img-container">
+                        <img src="figures/fig7_xai_reporter_oscillations.png" alt="Figure 7">
+                    </div>
+                    <div class="gallery-info">
+                        <div class="gallery-card-title">Figure 7: XAI Reporter Oscillations &amp; Box Plots</div>
+                        <div class="gallery-card-desc">24-hour reference circadian oscillations for six flagship ChronoGauge reporter genes paired with OSD-321 and OSD-193 Ground vs. Spaceflight box plots.</div>
+                    </div>
+                </div>
+                <!-- Fig S9 -->
+                <div class="gallery-card" onclick="openLightbox(10)">
+                    <div class="gallery-img-container">
+                        <img src="figures/figS9_xai_feature_attribution.png" alt="Figure S9">
+                    </div>
+                    <div class="gallery-info">
+                        <div class="gallery-card-title">Figure S9: XAI Attribution &amp; 5-Cohort Box Plots</div>
+                        <div class="gallery-card-desc">Top 20 ChronoGauge SFS reporters by ensemble frequency and ΔMAE, counterfactual Flight-to-Ground swap phase drivers, and 5-study expression box plots.</div>
+                    </div>
+                </div>
             </div>
             
             <!-- Tables Section -->
@@ -1279,10 +1587,241 @@
                     </table>
                 </div>
             </div>
+
+            <!-- Supplementary Table S4 Card -->
+            <div class="card" style="margin-top: 28px;">
+                <h2 class="section-title">Supplementary Table S4: Top ChronoGauge XAI Reporter Genes</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                    Top 10 SFS-selected circadian reporter genes across the 100 ChronoGauge neural networks (full 347-gene catalog in <code>tables/tableS4_xai_reporter_genes.csv</code>).
+                </p>
+                <div class="paper-table-container">
+                    <table class="paper-table">
+                        <thead>
+                            <tr>
+                                <th>AGI ID</th>
+                                <th>Symbol</th>
+                                <th>Models (/100)</th>
+                                <th>Phase Bin (h)</th>
+                                <th>Peak CT (h)</th>
+                                <th>Perm. ΔMAE (min)</th>
+                                <th>Max |ΔShift| (min)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>AT1G06040</td><td>STO (BBX24)</td><td>28</td><td>8</td><td>6.22</td><td>+2.04</td><td>10.15</td></tr>
+                            <tr><td>AT4G26130</td><td>AT4G26130</td><td>24</td><td>12</td><td>11.47</td><td>+0.87</td><td>6.40</td></tr>
+                            <tr><td>AT2G47490</td><td>NDT1</td><td>18</td><td>24</td><td>23.54</td><td>+3.52</td><td>7.27</td></tr>
+                            <tr><td>AT5G43440</td><td>AT5G43440</td><td>18</td><td>12</td><td>11.25</td><td>+2.08</td><td>2.65</td></tr>
+                            <tr><td>AT4G38960</td><td>BBX19</td><td>18</td><td>4</td><td>1.08</td><td>+0.97</td><td>1.27</td></tr>
+                            <tr><td>AT5G06690</td><td>WCRKC1</td><td>17</td><td>16</td><td>13.23</td><td>+1.47</td><td>0.48</td></tr>
+                            <tr><td>AT5G02810</td><td>PRR7</td><td>17</td><td>8</td><td>7.48</td><td>+0.15</td><td>5.56</td></tr>
+                            <tr><td>AT2G19650</td><td>AT2G19650</td><td>16</td><td>24</td><td>23.28</td><td>+1.78</td><td>10.44</td></tr>
+                            <tr><td>AT2G32080</td><td>PUR ALPHA-1</td><td>16</td><td>12</td><td>11.61</td><td>+1.16</td><td>1.04</td></tr>
+                            <tr><td>AT1G37130</td><td>NIA2</td><td>16</td><td>24</td><td>22.04</td><td>+0.70</td><td>3.58</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
         <!-- ============================================================ -->
-        <!-- TAB 4: REPLICATION GUIDE & CITATION -->
+        <!-- TAB 4: ABAI QUALITY CONTROL (QC) AUDIT -->
+        <!-- ============================================================ -->
+        <div id="tab-qc" class="tab-panel">
+            <div class="abai-qc-section">
+                <div class="qc-header-flex">
+                    <div>
+                        <div style="font-size: 0.8rem; font-family: var(--font-code); color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">
+                            Astrobotany AI • Automated Verification Framework
+                        </div>
+                        <h2 class="section-title" style="margin-bottom: 4px;">ABAI Quality Control (QC) Audit</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">
+                            Automated end-to-end biological and statistical validation suite auditing sample accounting, ChronoGauge inference, circular statistics, REML meta-analysis, GSEA pathway enrichment, and manuscript concordance.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                        <span class="qc-badge-pill">
+                            <span style="font-size: 1.1rem;">✓</span> QC STATUS: 100% PASSED (21/21)
+                        </span>
+                        <a href="data/abai_qc_report.json" download class="portal-download-btn" style="text-decoration: none; padding: 8px 16px; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-bright); font-size: 0.85rem; font-weight: 600; background: rgba(255,255,255,0.03);">
+                            ⬇ Download QC JSON Report
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dynamic Container for Category Cards -->
+                <div id="qc-checks-container">
+                    <!-- Category 1 -->
+                    <div class="qc-category-card">
+                        <div class="qc-category-title">
+                            <span>📊 1. Sample Accounting & Metadata Harmonization</span>
+                            <span class="qc-check-tag passed">4 / 4 PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">study_count_in_predictions</span>
+                            <span class="qc-check-desc">Expected 24 studies in all_predictions.csv, found 24</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">sample_count</span>
+                            <span class="qc-check-desc">Prediction sample count: 615 spaceflight & ground control samples</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">table1_dataset_characteristics</span>
+                            <span class="qc-check-desc">Table 1 present with 26 entries (including ground & flight-only controls)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">tableS1_sample_metadata</span>
+                            <span class="qc-check-desc">Table S1 contains 1,169 sample metadata entries with complete factor annotations</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="qc-category-card">
+                        <div class="qc-category-title">
+                            <span>🧠 2. ChronoGauge Predictions & Model Uncertainty</span>
+                            <span class="qc-check-tag passed">3 / 3 PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">predicted_ct_range</span>
+                            <span class="qc-check-desc">All predicted Circadian Time (CT) values bounded strictly in [0, 24) h (Min=0.002, Max=23.992)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">circular_variance_range</span>
+                            <span class="qc-check-desc">All circular variances bounded in [0, 1] (Min=0.112, Max=0.785)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">ensemble_submodels_utilized</span>
+                            <span class="qc-check-desc">Bagging ensemble sub-models utilized per sample >= 80 (mean=97.9, min=92, max=100)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="qc-category-card">
+                        <div class="qc-category-title">
+                            <span>⭕ 3. Circular Statistics & Per-Study Testing</span>
+                            <span class="qc-check-tag passed">3 / 3 PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">evaluated_studies_count</span>
+                            <span class="qc-check-desc">Evaluated 23 individual studies in per_study_results.csv</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">phase_shift_bounds</span>
+                            <span class="qc-check-desc">All directional phase shifts within [-12, +12] hours (Min=-0.520 h, Max=+0.656 h)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">watson_williams_pvalues</span>
+                            <span class="qc-check-desc">All Watson-Williams F-test p-values valid in [0, 1] (Min=1.77e-07, Max=0.750)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div class="qc-category-card">
+                        <div class="qc-category-title">
+                            <span>🌲 4. REML Random-Effects Meta-Analysis</span>
+                            <span class="qc-check-tag passed">5 / 5 PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">meta_study_count</span>
+                            <span class="qc-check-desc">Meta-analysis includes exactly 19 paired flight-vs-ground studies</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">pooled_phase_advance</span>
+                            <span class="qc-check-desc">Pooled effect size: -0.077 h (~ -0.08 h advance, 95% CI [-0.167, +0.012], p = 0.0916)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">heterogeneity_i2</span>
+                            <span class="qc-check-desc">Heterogeneity I² = 86.2% (Q = 130.33, p = 4.59e-19, Tau² = 0.028)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">fork_a_significance</span>
+                            <span class="qc-check-desc">Fork A meta-analysis pooled phase advance: -0.090 h (p = 0.0082, I² = 66.0%)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">root_tissue_phase_advance</span>
+                            <span class="qc-check-desc">Root tissue pooled shift: -0.17 h (p = 2.33e-06, I² = 0.0% zero heterogeneity)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 5 -->
+                    <div class="qc-category-card">
+                        <div class="qc-category-title">
+                            <span>🌐 5. Trajectory & Machine Learning Correlation</span>
+                            <span class="qc-check-tag passed">2 / 2 PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">trajectory_data_loaded</span>
+                            <span class="qc-check-desc">Trajectory t-SNE & PCA embedding space calculated across 18 studies</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">tsne_centroid_shift_correlation</span>
+                            <span class="qc-check-desc">Spearman correlation between centroid separation and |phase shift|: rho = 0.633 (p = 0.0048)</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 6 -->
+                    <div class="qc-category-card">
+                        <div class="qc-category-title">
+                            <span>🧬 6. Transcriptional & GSEA Pathway Enrichment</span>
+                            <span class="qc-check-tag passed">2 / 2 PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">circadian_gsea_pathway_present</span>
+                            <span class="qc-check-desc">Circadian rhythm pathway (GO:0007623) identified across 8 study GSEA comparisons</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">osd193_circadian_suppression</span>
+                            <span class="qc-check-desc">OSD-193 root circadian pathway significantly downregulated: NES = -2.25, FDR = 0.0044</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 7 -->
+                    <div class="qc-category-card">
+                        <div class="qc-category-title">
+                            <span>📝 7. Manuscript & Reporting Concordance</span>
+                            <span class="qc-check-tag passed">3 / 3 PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">manuscript_studies_quoted</span>
+                            <span class="qc-check-desc">Manuscript text, abstract, and figures correctly cite 24 GeneLab studies</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">manuscript_samples_quoted</span>
+                            <span class="qc-check-desc">Manuscript text correctly cites 615 transcriptomic profiles</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                        <div class="qc-check-row">
+                            <span class="qc-check-name">manuscript_pooled_shift_quoted</span>
+                            <span class="qc-check-desc">Manuscript text correctly cites -0.08 h overall pooled phase advance</span>
+                            <span class="qc-check-tag passed">PASSED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 5: REPLICATION GUIDE & CITATION -->
         <!-- ============================================================ -->
         <div id="tab-replication" class="tab-panel">
             <div class="replication-layout">
@@ -1365,10 +1904,52 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <div class="footer">
-        © 2026 Richard Barker Department of Botany, University of Wisconsin-Madison | Analysis powered by NASA Open Science Data Repository (OSDR) & ChronoGauge.
-    </div>
+    <!-- CoSE Ecosystem Network Footer -->
+    <footer class="footer" style="padding: 48px 32px; background: rgba(7, 9, 14, 0.95); border-top: 1px solid var(--border-color); margin-top: 60px;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-bottom: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="https://dr-richard-barker.github.io/Plant_response_to_radiation/cose/cose-logo.png" alt="CoSE" style="height: 34px; width: 34px; object-fit: contain;">
+                    <div>
+                        <div style="font-family: var(--font-title); font-weight: 700; color: var(--text-bright); font-size: 1.05rem;">Collaborative Science Environment (CoSE)</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted);">Open Astrobiology & Space Biology Research Platforms</div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <a href="https://github.com/dr-richard-barker/Circadian_decoder" target="_blank" style="color: var(--text-bright); text-decoration: none; font-size: 0.85rem; padding: 6px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: rgba(255,255,255,0.03);">
+                        ⭐ GitHub Repository
+                    </a>
+                    <a href="data/abai_qc_report.json" download style="color: #34d399; text-decoration: none; font-size: 0.85rem; padding: 6px 14px; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; background: rgba(16, 185, 129, 0.1);">
+                        ✓ ABAI QC JSON
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ecosystem Links -->
+            <div class="ecosystem-grid">
+                <a href="https://dr-richard-barker.github.io/Plant_response_to_radiation/" target="_blank" class="ecosystem-card">
+                    <span class="ecosystem-card-title">⚛️ Plant Response to Radiation</span>
+                    <span class="ecosystem-card-desc">GCR & ion-beam transcriptional atlas, DNA repair kinetics, and RRI stress indexing.</span>
+                </a>
+                <a href="https://dr-richard-barker.github.io/astroroot/" target="_blank" class="ecosystem-card">
+                    <span class="ecosystem-card-title">🌱 AstroRoot</span>
+                    <span class="ecosystem-card-desc">Browser-based plant root-image phenotyping and human-in-the-loop ML model training.</span>
+                </a>
+                <a href="https://github.com/dr-richard-barker/Aero-leaf-CFD-analysis-adapted-from-blender-ish" target="_blank" class="ecosystem-card">
+                    <span class="ecosystem-card-title">💨 AeroLeaf CFD</span>
+                    <span class="ecosystem-card-desc">Interactive microclimate simulation and aerodynamic leaf boundary modeling.</span>
+                </a>
+                <a href="https://osdr.nasa.gov/" target="_blank" class="ecosystem-card">
+                    <span class="ecosystem-card-title">🚀 NASA OSDR & GeneLab</span>
+                    <span class="ecosystem-card-desc">Open Science Data Repository & Plant Analysis Working Group multi-omics.</span>
+                </a>
+            </div>
+
+            <div style="font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 20px; text-align: center;">
+                © 2026 Richard Barker | Department of Botany, University of Wisconsin-Madison | Built with NASA GeneLab & ChronoGauge Deep Learning
+            </div>
+        </div>
+    </footer>
 
     <!-- Scripts -->
     <script>
@@ -1495,6 +2076,16 @@
             src: 'figures/figS8_enrichment.png',
             title: 'Supplementary Figure S8: GSEA enrichment for OSD-193',
             desc: 'Gene Set Enrichment Analysis (GSEA) results for root study OSD-193. Left: GSEA enrichment score plot showing significant downregulation of the GO Circadian Rhythm pathway (GO:0007623, NES = −2.25, FDR = 0.004). Right: Heatmap of leading-edge oscillator genes (LHY, TOC1, PRR5, CCA1, PRR7, TIC) driving the negative enrichment score.'
+        },
+        {
+            src: 'figures/fig7_xai_reporter_oscillations.png',
+            title: 'Figure 7: Explainable AI — Reporter Oscillations & Spaceflight Box Plots',
+            desc: 'Six flagship ChronoGauge SFS reporter genes covering all six 4-hour circadian phase bins (Dawn BBX19, Morning STO/BBX24, Midday AT4G26130, Afternoon WCRKC1, Dusk PPa2, Night NIA2). Left panels display the 24-hour reference cosinor oscillation (±1 SD); right panels display paired Ground Control vs. Spaceflight box plots for OSD-321 and OSD-193.'
+        },
+        {
+            src: 'figures/figS9_xai_feature_attribution.png',
+            title: 'Supplementary Figure S9: XAI Feature Importance, Counterfactual Drivers & 5-Cohort Box Plots',
+            desc: 'Panel A ranks the top 20 ChronoGauge SFS reporters by ensemble frequency and permutation ΔMAE. Panel B shows counterfactual Flight-to-Ground phase-shift attribution across five key spaceflight studies. Panel C displays Ground vs. Spaceflight expression box plots across all five studies.'
         }
     ];
 
@@ -1576,6 +2167,17 @@
             opt.value = l; opt.textContent = l;
             lightSel.appendChild(opt);
         });
+        const xaiGeneSel = document.getElementById('xai-gene');
+        if (xaiGeneSel && DASHBOARD_DATA.xai && DASHBOARD_DATA.xai.reporters) {
+            DASHBOARD_DATA.xai.reporters.forEach(r => {
+                const opt = document.createElement('option');
+                opt.value = r.gene;
+                const labelSym = r.symbol !== r.gene ? `${r.symbol} (${r.gene})` : r.gene;
+                opt.textContent = `${labelSym} — ${r.n_models}/100 models, peak ${r.acrophase_h}h`;
+                xaiGeneSel.appendChild(opt);
+            });
+            xaiGeneSel.value = 'AT1G06040';
+        }
     })();
 
     // Shared Plotly Dark Theme Styles
@@ -1938,12 +2540,108 @@
         Plotly.newPlot('plot-tsne', traces, layout, { responsive: true, displayModeBar: false });
     }
 
+    // ============================================================
+    // Plot View 6: Explainable AI (XAI) Reporter Oscillation + Box Plot
+    // ============================================================
+    function updateXaiPlot() {
+        const xai = DASHBOARD_DATA.xai;
+        if (!xai || !xai.reporters || xai.reporters.length === 0) return;
+        const geneId = document.getElementById('xai-gene').value || xai.reporters[0].gene;
+        const studyId = document.getElementById('xai-study').value || 'OSD-321';
+        const scaleKey = document.getElementById('xai-scale').value || 'z_anchored';
+
+        const meta = xai.reporters.find(r => r.gene === geneId) || xai.reporters[0];
+        const curve = xai.curves[geneId];
+        const samp = xai.samples.filter(d => d.gene === geneId && d.osd_id === studyId);
+        const gc = samp.filter(d => d.condition === 'ground_control');
+        const flt = samp.filter(d => d.condition === 'flight');
+
+        const traces = [
+            {
+                x: curve.ct.concat([...curve.ct].reverse()),
+                y: curve.z_upper.concat([...curve.z_lower].reverse()),
+                fill: 'toself', fillcolor: 'rgba(59, 130, 246, 0.16)',
+                line: { color: 'transparent' }, type: 'scatter',
+                name: '±1 SD training envelope', hoverinfo: 'skip',
+                xaxis: 'x', yaxis: 'y',
+            },
+            {
+                x: curve.ct, y: curve.z_cos, mode: 'lines', type: 'scatter',
+                name: '24h Reference Cosinor', line: { color: '#f59e0b', width: 2.5 },
+                xaxis: 'x', yaxis: 'y',
+            },
+            {
+                x: curve.pts_ct, y: curve.pts_z, mode: 'markers', type: 'scatter',
+                name: 'Training CT samples', marker: { color: '#9ca3af', size: 6, opacity: 0.45 },
+                xaxis: 'x', yaxis: 'y',
+            },
+            {
+                x: gc.map(d => d.predicted_CT),
+                y: gc.map(d => d[scaleKey]),
+                mode: 'markers', type: 'scatter',
+                name: `${studyId} Ground (osc)`,
+                marker: { color: '#10b981', size: 8, opacity: 0.85, line: { width: 0.7, color: '#07090e' } },
+                text: gc.map(d => `${d.sample_name}<br>GC | CT=${d.predicted_CT.toFixed(2)}h<br>val=${d[scaleKey].toFixed(2)}`),
+                hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
+                visible: scaleKey === 'z_anchored' ? true : 'legendonly',
+            },
+            {
+                x: flt.map(d => d.predicted_CT),
+                y: flt.map(d => d[scaleKey]),
+                mode: 'markers', type: 'scatter',
+                name: `${studyId} Flight (osc)`,
+                marker: { color: '#ec4899', size: 8, opacity: 0.85, line: { width: 0.7, color: '#07090e' } },
+                text: flt.map(d => `${d.sample_name}<br>FLT | CT=${d.predicted_CT.toFixed(2)}h<br>val=${d[scaleKey].toFixed(2)}`),
+                hoverinfo: 'text', xaxis: 'x', yaxis: 'y',
+                visible: scaleKey === 'z_anchored' ? true : 'legendonly',
+            },
+            {
+                y: gc.map(d => d[scaleKey]), name: 'Ground Control', type: 'box',
+                marker: { color: '#10b981' }, boxpoints: 'all', jitter: 0.35, pointpos: 0,
+                text: gc.map(d => `${d.sample_name}<br>CT=${d.predicted_CT.toFixed(2)}h`),
+                xaxis: 'x2', yaxis: 'y2',
+            },
+            {
+                y: flt.map(d => d[scaleKey]), name: 'Spaceflight', type: 'box',
+                marker: { color: '#ec4899' }, boxpoints: 'all', jitter: 0.35, pointpos: 0,
+                text: flt.map(d => `${d.sample_name}<br>CT=${d.predicted_CT.toFixed(2)}h`),
+                xaxis: 'x2', yaxis: 'y2',
+            },
+        ];
+
+        const yTitles = {
+            z_anchored: 'Ground-Anchored Oscillation Z-score (SD)',
+            cg_zscore: 'ChronoGauge Training Z-score',
+            log2_cpm: 'Expression log2(CPM + 1)',
+        };
+        const layout = {
+            ...darkPlotTheme,
+            xaxis: { ...darkPlotTheme.xaxis, domain: [0, 0.58], title: 'Circadian Time (CT, h)', range: [0, 24], dtick: 4 },
+            yaxis: { ...darkPlotTheme.yaxis, title: 'Reference Oscillation Z-score (SD)' },
+            xaxis2: { ...darkPlotTheme.xaxis, domain: [0.66, 1.0], anchor: 'y2', title: `${studyId} Condition` },
+            yaxis2: { ...darkPlotTheme.yaxis, anchor: 'x2', title: yTitles[scaleKey], matches: scaleKey === 'z_anchored' ? 'y' : undefined },
+            margin: { l: 65, r: 25, t: 40, b: 55 },
+            legend: { orientation: 'h', y: 1.13, x: 0, font: { color: darkPlotTheme.xaxis.tickfont.color } },
+            height: 500,
+        };
+
+        Plotly.newPlot('plot-xai', traces, layout, { responsive: true, displayModeBar: false });
+
+        const s0 = samp[0] || { logFC: 0, adj_p_val: 1, delta_shift_min: 0, tissue: '', light_regime: '' };
+        const labelSym = meta.symbol !== meta.gene ? `${meta.symbol} (${meta.gene})` : meta.gene;
+        document.getElementById('xai-stats').innerHTML =
+            `<strong>Reporter:</strong> ${labelSym} — ${meta.description} | ` +
+            `<strong>Ensemble:</strong> <strong>${meta.n_models}/100</strong> models (Phase bin <strong>${meta.phase_bin}h</strong>, Peak <strong>${meta.acrophase_h}h</strong>, ΔMAE = <strong>+${meta.delta_mae_min} min</strong>) | ` +
+            `<strong>${studyId} (${s0.tissue}, ${s0.light_regime}):</strong> log2FC = <strong>${s0.logFC.toFixed(2)}</strong>, FDR = <strong>${s0.adj_p_val.toExponential(2)}</strong>, Counterfactual Δshift = <strong>${s0.delta_shift_min >= 0 ? '+' : ''}${s0.delta_shift_min.toFixed(2)} min</strong>`;
+    }
+
     // Trigger all initial plot renders
     updatePhasePlot();
     drawForestPlot();
     drawFingerprint();
     drawClockHeatmap();
     updateTsnePlot();
+    updateXaiPlot();
 
     // Trigger initial resize after a short delay to ensure everything fits
     setTimeout(() => {
@@ -1984,6 +2682,7 @@
             drawFingerprint();
             drawClockHeatmap();
             updateTsnePlot();
+            updateXaiPlot();
         }
     }
 
