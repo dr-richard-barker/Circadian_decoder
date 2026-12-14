@@ -327,5 +327,66 @@ class TestXAIAnalysis:
         assert np.max(err_min) < 0.05
 
 
+class TestGeneSearchDB:
+    """Tests for the 26,052-gene circadian oscillation search index and sharded JS chunks."""
+
+    @pytest.mark.skipif(
+        not os.path.exists(os.path.join(RESULTS_DIR, 'dashboard', 'gene_index.js')),
+        reason="gene_index.js not generated"
+    )
+    def test_gene_index_covers_all_26052_genes_and_demos(self):
+        idx_path = os.path.join(RESULTS_DIR, 'dashboard', 'gene_index.js')
+        with open(idx_path) as f:
+            txt = f.read()
+
+        marker_meta = 'window.GENE_DB_META = '
+        marker_idx = 'window.GENE_SEARCH_INDEX = '
+        meta_line = [ln for ln in txt.splitlines() if ln.startswith(marker_meta)][0]
+        idx_line = [ln for ln in txt.splitlines() if ln.startswith(marker_idx)][0]
+
+        meta = json.loads(meta_line[len(marker_meta):].rstrip(';'))
+        index = json.loads(idx_line[len(marker_idx):].rstrip(';'))
+
+        assert len(index) == 26052
+        assert len(meta['train_ct']) == 56
+        assert len(meta['samples']) == 132
+        assert len(meta['demos']) == 29
+
+        agi_to_entry = {row[0]: row for row in index}
+        for req_agi, req_sym in [
+            ('AT1G06040', 'STO'), ('AT2G46830', 'CCA1'), ('AT1G01060', 'LHY'),
+            ('AT5G61380', 'TOC1'), ('AT1G22770', 'GI'), ('AT3G46640', 'LUX'),
+            ('AT1G29920', 'CAB2'), ('AT2G21660', 'CCR2'), ('AT1G20620', 'CAT3'),
+            ('AT1G37130', 'NIA2'),
+        ]:
+            assert req_agi in agi_to_entry
+            assert agi_to_entry[req_agi][1] == req_sym
+
+    @pytest.mark.skipif(
+        not os.path.exists(os.path.join(RESULTS_DIR, 'dashboard', 'gene_chunks', 'AT1G0b.js')),
+        reason="gene_chunks not generated"
+    )
+    def test_gene_chunk_decoding_and_expression_fidelity(self):
+        import base64
+        from build_gene_search_db import get_chunk_id
+
+        chunk_path = os.path.join(RESULTS_DIR, 'dashboard', 'gene_chunks', f"{get_chunk_id('AT1G06040')}.js")
+        with open(chunk_path) as f:
+            raw = f.read().strip()
+        prefix = 'window.__registerGeneChunk("AT1G0b",'
+        assert raw.startswith(prefix) and raw.endswith(');')
+        payload = json.loads(raw[len(prefix):-2])
+        rec = payload['AT1G06040']
+
+        z_arr = np.frombuffer(base64.b64decode(rec['z']), dtype='<i2').astype(np.float64) / 100.0
+        l_arr = np.frombuffer(base64.b64decode(rec['l']), dtype='<i2').astype(np.float64) / 100.0
+        assert len(z_arr) == 56
+        assert len(l_arr) == 132
+
+        fe = pd.read_csv(os.path.join(DATA_OUT_DIR, 'xai_flight_reporter_expression.csv'))
+        sto_321 = fe[(fe['gene'] == 'AT1G06040') & (fe['osd_id'] == 'OSD-321')]['log2_cpm'].values
+        assert np.max(np.abs(l_arr[:len(sto_321)] - sto_321)) <= 0.015
+
+
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])

@@ -57,6 +57,7 @@ Circadian_decoder/
 │   ├── statistical_analysis.py # Circular tests & REML meta-analysis
 │   ├── trajectory_analysis.py # t-SNE / PCA dimensionality reduction
 │   ├── xai_analysis.py       # Explainable AI reporter attribution & oscillations
+│   ├── build_gene_search_db.py # Builds 26,052-gene search index & sharded chunks
 │   ├── enrichment_analysis.R # limma-voom DEG + fgsea pathway analysis
 │   ├── generate_dashboard.py # Plots & dashboard data assembler
 │   ├── regenerate_figures.py # Regenerates figures from cache
@@ -133,7 +134,7 @@ The live research portal and interactive dashboard are deployed at [https://dr-r
 
 The portal is a self-contained, responsive web application that presents:
 1. A summary of the npj Microgravity manuscript.
-2. The interactive Plotly dashboard views (Phase Overview, Forest Plot, Circadian Fingerprint, Clock Genes Heatmap, t-SNE Trajectories, and Explainable AI Reporter Oscillations & Box Plots).
+2. The interactive Plotly dashboard views (Phase Overview, Forest Plot, Circadian Fingerprint, Clock Genes Heatmap, t-SNE Trajectories, and a Genome-Wide 26,052-Gene Circadian Search & Explainable AI Explorer with curated AI-reporter, core-clock, and clock-output demo presets).
 3. A Figure Explorer suite with high-resolution main and supplementary figures.
 4. Local replication instructions.
 

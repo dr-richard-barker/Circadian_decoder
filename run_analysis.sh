@@ -20,7 +20,8 @@ else
   echo "Pre-generated GSEA results are preserved in tables/tableS3_enrichment_results.csv."
 fi
 
-# Run interactive dashboard generator
+# Run interactive dashboard & genome-wide gene search DB generator
+python3 src/build_gene_search_db.py
 python3 src/generate_dashboard.py
 
 echo ""
